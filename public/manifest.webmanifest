@@ -1,6 +1,6 @@
 {
-    "name": "AT-CloudCompute-Project",
-    "short_name": "AT-CCP",
+    "name": "OmniTask",
+    "short_name": "OmniTask",
     "start_url": "/",
     "display": "standalone",
     "lang": "en",

@@ -1,3 +1,9 @@
+:root {
+    --background-colour: #151719;
+    --highlight-colour: #E6FF2B;
+    --text-colour: #F8F7F2;
+}
+
 body{
-    background-color: #222222;
+    background-color: var(--background-colour);
 }

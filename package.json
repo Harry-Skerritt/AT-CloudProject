@@ -1,5 +1,5 @@
 {
-  "name": "",
+  "name": "omni-task",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -9,10 +9,15 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "generate-types": "wrangler types"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^14.4.2",
     "@supabase/supabase-js": "^2.118.0",
     "astro": "^7.4.2"
+  },
+  "devDependencies": {
+    "wrangler": "^4.152.0"
   }
 }
