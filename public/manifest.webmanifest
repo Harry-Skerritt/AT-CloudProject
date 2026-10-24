@@ -1,0 +1,33 @@
+{
+    "name": "AT-CloudCompute-Project",
+    "short_name": "AT-CCP",
+    "start_url": "/",
+    "display": "standalone",
+    "lang": "en",
+    "theme_color": "#E6FF2B",
+    "background_color": "#151719",
+    "icons": [
+        {
+          "src": "icons/icon_192.png",
+          "type": "image/png",
+          "sizes": "192x192"
+       },
+       {
+          "src": "icons/icon_384.png",
+          "type": "image/png",
+          "sizes": "384x384"
+       },
+       {
+          "src": "icons/icon_512.png",
+          "type": "image/png",
+          "sizes": "512x512",
+          "purpose": "maskable"
+       },
+       {
+          "src": "icons/icon_1024.png",
+          "type": "image/png",
+          "sizes": "1024x1024"
+       }
+    ]
+
+}
