@@ -13,7 +13,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
         email,
         password,
         options: {
-            emailRedirectTo: "https://localhost:4321/",
+            emailRedirectTo: "https://omnitask.harryskerritt.co.uk/auth/email-confirmed",
             data: {
                 first_name: firstname
             }

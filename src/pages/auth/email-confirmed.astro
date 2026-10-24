@@ -1,0 +1,58 @@
+---
+
+import Layout from "../../layouts/Layout.astro";---
+
+<Layout pageName="Confirm Your Email">
+
+    <div class="info-box">
+        <h1 class="box-header">Your email is confirmed!</h1>
+        <p class="box-body">You have successfully confirmed your email address, welcome to OmniTask!</p>
+        <p class="subtext"><a href="/" class="sign-in-btn">Start Exploring!</a></p>
+
+    </div>
+
+</Layout>
+
+<style>
+
+    .info-box{
+        width: 45rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: auto;
+    }
+
+    .box-header {
+        font-family: var(--font-primary);
+        font-size: 3rem;
+        color: var(--highlight-colour);
+        text-align: center;
+    }
+
+    .box-body {
+        font-family: var(--font-primary);
+        font-size: 1.2rem;
+        text-align: center;
+    }
+
+
+    .subtext {
+        color: var(--dark-text);
+        font-family: var(--font-primary);
+        margin-top: 3rem;
+    }
+
+    .sign-in-btn {
+        color: var(--text-colour);
+        font-family: var(--font-primary);
+        text-decoration: none;
+        transition: 0.3s all;
+
+        &:hover {
+            text-decoration: underline;
+            color: var(--highlight-colour);
+        }
+    }
+</style>
+
