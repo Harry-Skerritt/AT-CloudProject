@@ -21,6 +21,8 @@ const { data: tests, error } = await supabase.from('test').select('*');
 	)}
 
 	{error && <ErrorBlock error={error}/>}
+
+    <a href="/auth/register">Sign Up</a>
 </Layout>
 
 <style>

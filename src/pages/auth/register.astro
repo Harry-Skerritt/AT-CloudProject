@@ -1,0 +1,94 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import InputField from "../../components/InputField.astro";
+---
+
+<Layout pageName="Sign Up">
+
+    <div class="sign-up-box">
+        <h1 class="box-header">Create An Account</h1>
+
+        <form class="signup-form" action="/api/auth/register" method="post">
+            <InputField fieldType="text" fieldName="firstname" fieldId="firstname" required={true} label="First Name" placeholder="John"/>
+            <InputField fieldType="email" fieldName="email" fieldId="email" required={true} label="Email" placeholder="john@email.com"/>
+            <InputField fieldType="password" fieldName="password" fieldId="password" required={true} label="Password" placeholder="*******"/>
+
+            <button class="submit-button" type="submit">Register</button>
+        </form>
+
+        <p class="subtext">Have an account already? <a href="/auth/signin" class="sign-in-btn">Sign In</a></p>
+    </div>
+
+
+</Layout>
+
+
+<style>
+
+    .sign-up-box{
+        justify-content: center;
+        align-content: center;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .box-header {
+        font-family: var(--font-primary);
+        font-size: 3rem;
+    }
+
+    .signup-form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .submit-button {
+        border: none;
+        background-color: var(--highlight-colour);
+        color: var(--background-colour);
+        font-family: var(--font-primary);
+        height: 4.3rem;
+        width: 28rem;
+        padding-left: 1rem;
+        font-size: 2.5rem;
+        border-radius: 1.25rem;
+        margin: 1.5rem 0 0 0;
+        transition: 0.3s all;
+
+        &:hover {
+            background-color: var(--background-colour);
+            border: 2px solid var(--highlight-colour);
+            color: var(--text-colour);
+            transform: translateY(-5px);
+        }
+
+        &:active {
+            background-color: var(--highlight-colour);
+            opacity: 0.8;
+            color: var(--background-colour);
+            transform: translateY(0);
+        }
+    }
+
+    .subtext {
+        color: var(--dark-text);
+        font-family: var(--font-primary);
+        margin-top: 3rem;
+    }
+
+    .sign-in-btn {
+        color: var(--text-colour);
+        font-family: var(--font-primary);
+        text-decoration: none;
+        transition: 0.3s all;
+
+        &:hover {
+            text-decoration: underline;
+            color: var(--highlight-colour);
+        }
+    }
+</style>
+

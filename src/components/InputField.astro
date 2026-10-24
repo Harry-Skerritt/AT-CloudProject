@@ -1,0 +1,74 @@
+---
+
+interface Props {
+    label: string,
+    fieldId: string,
+    fieldName: string,
+    fieldType: string,
+    required?: boolean,
+    placeholder?: string
+}
+
+const { label, fieldId, fieldName, fieldType, required = false, placeholder = "" } = Astro.props;
+
+const ariaLabel = {fieldName} + " Input Field"
+
+---
+
+<div class="input-wrapper">
+    <div class="input-header">
+        <label for={fieldName} class="input-label">{label}</label>
+        { required && <p class="required-marker">*</p> }
+    </div>
+
+    <input class="input-field" type={fieldType as any} name={fieldName} id={fieldId} placeholder={placeholder} aria-label={ariaLabel}/>
+</div>
+
+<style>
+    .input-wrapper {
+        width: fit-content;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        font-family: var(--font-primary);
+        color: var(--text-colour);
+        margin-bottom: 1rem;
+    }
+
+    .input-header {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .input-label {
+        font-size: 25px;
+        margin-bottom: -1rem;
+    }
+
+    .required-marker {
+        color: #D75A5A;
+        padding-left: 0.2rem;
+    }
+
+    .input-field {
+        border: 2px solid var(--highlight-colour);
+        background-color: var(--input-background-color);
+        color: #FFFFFF80;
+        font-family: var(--font-primary);
+        height: 50px;
+        width: 430px;
+        padding-left: 1rem;
+        font-size: 20px;
+        border-radius: 0 20px 20px 20px;
+        margin: 0;
+
+        transition: 0.3s all;
+
+        &:focus {
+            outline: none;
+            background-color: rgba(var(--highlight-colour), 0.2);
+            box-shadow: 0 0 18px 3px var(--highlight-colour);
+        }
+    }
+</style>

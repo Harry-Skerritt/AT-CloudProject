@@ -2,11 +2,19 @@
     --background-colour: #151719;
     --highlight-colour: #E6FF2B;
     --text-colour: #F8F7F2;
-    --dark-text: #575C61;
+    --dark-text: #6b7478;
     --input-background-color: #33373A;
+
+
+    --font-primary: "Hammersmith One", sans-serif;
 }
 
 body{
     background-color: var(--background-colour);
     color: var(--text-colour);
+
+    ::selection {
+        background-color: var(--highlight-colour);
+        color: var(--dark-text);
+    }
 }

@@ -1,5 +1,13 @@
 ---
 import "../styles/global.css"
+
+interface Props {
+    pageName?: string
+}
+
+const { pageName = "" } = Astro.props;
+
+const pageNameString = pageName ? " - " + pageName : "";
 ---
 
 <html lang="en">
@@ -10,7 +18,10 @@ import "../styles/global.css"
         <link rel="icon" type="image/png" href="/favicon.png" />
         <meta name="viewport" content="width=device-width" />
         <meta name="generator" content={Astro.generator} />
-        <title>OmniTask</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Hammersmith+One&display=swap" rel="stylesheet">
+        <title>OmniTask { pageNameString }</title>
         <script>
             if ('serviceWorker' in navigator) {
                 window.addEventListener('load', () => {
@@ -39,6 +50,7 @@ import "../styles/global.css"
         -ms-overflow-style: none;
         scrollbar-width: none;
     }
+
 
     body::-webkit-scrollbar {
         display: none;
