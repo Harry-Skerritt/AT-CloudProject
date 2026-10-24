@@ -2,8 +2,11 @@
     --background-colour: #151719;
     --highlight-colour: #E6FF2B;
     --text-colour: #F8F7F2;
+    --dark-text: #575C61;
+    --input-background-color: #33373A;
 }
 
 body{
     background-color: var(--background-colour);
+    color: var(--text-colour);
 }
