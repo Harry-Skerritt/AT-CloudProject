@@ -1,43 +1,33 @@
-# Astro Starter Kit: Minimal
+# AT-CloudComputing
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Repository for my Advanced Technologies project using 'Cloud Computing'
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
 
-## 🚀 Project Structure
+## About The Project
 
-Inside of your Astro project, you'll see the following folders and files:
+The project is a website/webapp called 'OmniTask'
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+![OmniTaskLogo](https://media.harryskerritt.co.uk/assets/omni-task-logo.png)
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+OmniTask is a task tracker that will integrate with your calendar, and allow you to set durations for tasks in order to better utilise and plan your time.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+### How It Functions
+The project functions as both a website and progressive webapp (PWA).
 
-Any static assets, like images, can be placed in the `public/` directory.
+Being a PWA the project can be 'installed' as an 'app' on mobile devices, through the use of service workers.
 
-## 🧞 Commands
+### Accessing The Project
 
-All commands are run from the root of the project, from a terminal:
+The project can be accessed [here](https://omnitask.harryskerritt.co.uk) *(This is **not** the most up-to-date version)*
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
 
-## 👀 Want to learn more?
+### Frameworks and Technologies
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+The front-end of the project is made with:
+- The **[Astro](https://astro.build/)** framework 
+
+The back-end of the project comprises of: 
+- **[Cloudflare Workers](https://www.cloudflare.com/products/workers/)** - FaaS 
+- **[Supabase](https://supabase.com/)** Database and Authentication
+
+*(The project also utlises 'Resend' as an SMTP server, although that is mostly handled through Supabase)*
