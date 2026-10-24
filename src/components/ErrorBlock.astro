@@ -1,0 +1,47 @@
+---
+import { PostgrestError } from '@supabase/postgrest-js'
+
+
+interface Props {
+    error: PostgrestError | null
+}
+
+const {
+    error = null
+} = Astro.props;
+
+---
+
+<div class="error-container">
+    <h2 class="error-title">Postgrest Error: {error && error.code}</h2>
+    <p class="error-body">{error && error.message}</p>
+    <p class="error-details">{error && error.hint}</p>
+</div>
+
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Azeret+Mono:ital,wght@0,100..900;1,100..900&display=swap');
+
+    .error-container {
+        background-color: #9F9F9F;
+        color: white;
+        padding: 0.2rem 1rem;
+        margin: 1rem;
+        border-radius: 1rem;
+        width: fit-content;
+        border-left: solid 1rem #D23838;
+        box-shadow: 0.4rem 0.4rem 0.8rem #000;
+    }
+
+    .error-title {
+        font-family: 'Azeret Mono', monospace;
+        margin: 0;
+        padding: 0.2rem 1rem 0.4rem 0;
+        font-size: 2rem;
+        border-bottom: solid 0.2rem #525252;
+    }
+
+    .error-body {
+        font-family: 'Azeret Mono', monospace;
+    }
+</style>

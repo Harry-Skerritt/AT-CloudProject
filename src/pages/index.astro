@@ -1,4 +1,9 @@
 ---
+import "../styles/global.css"
+import { supabase } from "../lib/supabase";
+import ErrorBlock from "../components/ErrorBlock.astro";
+
+const { data: tests, error } = await supabase.from('test').select('*');
 ---
 
 <html lang="en">
@@ -11,6 +16,23 @@
 		<title>Astro</title>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		{tests && tests.length > 0 ? (
+			<ul>
+				{tests.map((item) => (
+					<li>
+						<strong>ID:</strong> {item.id} <br />
+						<small>Date: {item.created_at}</small>
+					</li>
+				))}
+			</ul>
+		) : (
+			<p>No rows found in the test table.</p>
+		)}
+
+		{error && <ErrorBlock error={error}/>}
 	</body>
 </html>
+
+<style>
+	ul { color: white; }
+</style>
