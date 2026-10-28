@@ -19,7 +19,9 @@ import Navbar from "../../components/Navbar.astro";
 
     <div class="background-blur"/>
 
-    <img src="/logo/stacked-logo.png" alt="OmniTask Logo" class="stacked-logo"/>
+    <a href="/" aria-label="Navigate Home" class="logo-wrapper">
+        <img src="/logo/stacked-logo.png" alt="OmniTask Logo" class="stacked-logo"/>
+    </a>
 
     <div class="sign-up-box">
         <h1 class="box-header">Sign In</h1>
@@ -33,6 +35,5 @@ import Navbar from "../../components/Navbar.astro";
 
         <p class="subtext">Don't have an account? <a href="/auth/register" class="sign-in-btn">Sign Up</a></p>
     </div>
-
 
 </Layout>

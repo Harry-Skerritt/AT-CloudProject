@@ -16,7 +16,7 @@
   align-self: center;
 }
 
-.stacked-logo {
+.stacked-logo, .logo-wrapper {
   display: none;
 }
 
@@ -94,6 +94,11 @@
 {
   .navbar-wrapper {
     display: none;
+  }
+
+  .logo-wrapper {
+    display: flex;
+    align-self: center;
   }
 
   .stacked-logo {
