@@ -2,6 +2,7 @@
 import { supabase } from "../lib/supabase";
 import ErrorBlock from "../components/ErrorBlock.astro";
 import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
 
 const { data: tests, error } = await supabase.from('test').select('*');
 ---

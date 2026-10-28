@@ -1,0 +1,203 @@
+---
+const { pathname } = Astro.url;
+
+const links = [
+    { name: "Features", href: "/features" },
+    { name: "Support", href: "/support" },
+    { name: "Log In", href: "/auth/signin" }
+]
+
+const isActive = (href: string) => {
+    const normalise = (path: string) => path.replace(/\/$/, "");
+    return normalise(pathname) === normalise(href);
+}
+---
+
+<header class="navbar">
+
+    <a href="/" class="left-group">
+        <img src="/logo/text-logo.png" alt="OmniTask logo" class="logo"/>
+    </a>
+
+    <button class="hamburger" id="hamburger-btn" aria-label="Toggle Navigation Menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </button>
+
+    <nav class="nav-container" id="nav-menu">
+        <ul class="nav-links">
+            {links.map((link) => (
+                <li class="nav-item">
+                    <a href={link.href} class={isActive(link.href) ? "active" : "" } aria-label=`${link.name} Button`>
+                        {link.name}
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </nav>
+
+</header>
+
+<style lang="scss">
+    .navbar {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      left: 0;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2.5rem;
+      box-sizing: border-box;
+      z-index: 999;
+      gap: 1rem;
+      height: 10vh;
+      background-color: var(--background-colour);
+    }
+
+    .logo {
+      height: 4rem;
+    }
+
+    /* Nav Links */
+    .nav-links {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      align-self: flex-end;
+      gap: 2.5rem;
+    }
+
+    .nav-item a {
+      position: relative;
+      text-decoration: none;
+      color: var(--text-colour);
+      font-family: var(--font-primary);
+      padding-bottom: 4px;
+      font-size: 1.4rem;
+      transition: color 0.2s ease-in-out;
+    }
+
+    .nav-item a::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--highlight-colour);
+      transition: transform 0.3s ease-in-out;
+      transform: scaleX(0);
+      transform-origin: center;
+    }
+
+    .nav-item a:hover::after {
+      transform: scaleX(1);
+      background-color: var(--highlight-colour);
+    }
+
+    .nav-item a:hover {
+      color: var(--highlight-colour);
+    }
+
+    .nav-item a.active {
+      font-weight: bold;
+    }
+
+    .nav-item a.active::after {
+      transform: scaleX(1);
+    }
+
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px;
+      height: 21px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 1000;
+    }
+
+    .hamburger .bar {
+      width: 100%;
+      height: 3px;
+      background-color: var(--highlight-colour);
+      border-radius: 2px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    /* Mobile */
+    @media(#{$mobile}) {
+      .navbar {
+        padding: 2.5rem 1.25rem;
+      }
+
+      .logo {
+        height: 3.5rem;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-container {
+        position: fixed;
+        top: 10vh;
+        left: -100%;
+        width: 100%;
+        height: 90vh;
+        background-color: var(--background-colour);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: left 0.3s ease-in-out;
+        box-sizing: border-box;
+      }
+
+      .nav-container.active {
+        left: 0;
+      }
+
+      .nav-links {
+        align-self: center;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      .nav-item a {
+        font-size: 3rem;
+      }
+
+      .hamburger.active .bar:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+      }
+
+      .hamburger.active .bar:nth-child(2) {
+        opacity: 0;
+      }
+
+      .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+      }
+    }
+</style>
+
+<script>
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const navMenu = document.getElementById('nav-menu');
+
+    hamburgerBtn?.addEventListener('click', () => {
+        navMenu?.classList.toggle('active');
+        hamburgerBtn.classList.toggle('active');
+    });
+</script>

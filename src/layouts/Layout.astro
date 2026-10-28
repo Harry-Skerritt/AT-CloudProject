@@ -1,11 +1,15 @@
 ---
 import "../styles/global.css"
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
 
 interface Props {
     pageName?: string
+    showHeader?: boolean;
+    showFooter?: boolean;
 }
 
-const { pageName = "" } = Astro.props;
+const { pageName = "", showHeader = true, showFooter = true } = Astro.props;
 
 const pageNameString = pageName ? " - " + pageName : "";
 ---
@@ -21,6 +25,7 @@ const pageNameString = pageName ? " - " + pageName : "";
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Hammersmith+One&display=swap" rel="stylesheet">
+        <link rel="sitemap" href="/sitemap-index.xml" />
         <title>OmniTask { pageNameString }</title>
         <script>
             if ('serviceWorker' in navigator) {
@@ -34,9 +39,11 @@ const pageNameString = pageName ? " - " + pageName : "";
     </head>
 
     <body class="page-wrapper">
+        { showHeader && <Navbar /> }
         <main class="content-wrapper">
             <slot />
         </main>
+        { showFooter && <Footer /> }
     </body>
 </html>
 

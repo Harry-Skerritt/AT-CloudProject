@@ -14,10 +14,13 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.2",
+    "@astrojs/sitemap": "^3.7.4",
     "@supabase/supabase-js": "^2.118.0",
     "astro": "^7.4.2"
   },
   "devDependencies": {
+    "@types/node": "^26.6.5",
+    "sass": "^1.106.1",
     "wrangler": "^4.152.0"
   }
 }
