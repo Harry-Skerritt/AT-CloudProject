@@ -1,0 +1,150 @@
+.navbar-wrapper {
+  margin: 0;
+  padding: 0;
+}
+
+.background-blur {
+  background: var(--highlight-colour);
+  width: 80%;
+  height: 40vh;
+  border-radius: 50%;
+  z-index: -999;
+  filter: blur(80px);
+  opacity: 0.25;
+  position: absolute;
+  top: -20%;
+  align-self: center;
+}
+
+.stacked-logo {
+  display: none;
+}
+
+.back-wrapper {
+  display: none;
+}
+
+.sign-up-box{
+  justify-content: center;
+  align-content: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.box-header {
+  font-family: var(--font-primary);
+  font-size: 3rem;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.submit-button {
+  border: none;
+  background-color: var(--highlight-colour);
+  color: var(--background-colour);
+  font-family: var(--font-primary);
+  height: 4.3rem;
+  width: 28rem;
+  padding-left: 1rem;
+  font-size: 2.5rem;
+  border-radius: 1.25rem;
+  margin: 1.5rem 0 0 0;
+  transition: 0.3s all;
+
+  &:hover {
+    background-color: var(--background-colour);
+    border: 2px solid var(--highlight-colour);
+    color: var(--text-colour);
+    transform: translateY(-5px);
+  }
+
+  &:active {
+    background-color: var(--highlight-colour);
+    opacity: 0.8;
+    color: var(--background-colour);
+    transform: translateY(0);
+  }
+}
+
+.subtext {
+  color: var(--dark-text);
+  font-family: var(--font-primary);
+  margin-top: 3rem;
+}
+
+.sign-in-btn {
+  color: var(--text-colour);
+  font-family: var(--font-primary);
+  text-decoration: none;
+  transition: 0.3s all;
+
+  &:hover {
+    text-decoration: underline;
+    color: var(--highlight-colour);
+  }
+}
+
+@media(#{$mobile})
+{
+  .navbar-wrapper {
+    display: none;
+  }
+
+  .stacked-logo {
+    display: flex;
+    align-self: center;
+    padding-top: 1.5rem;
+    width: 12rem;
+    height: auto;
+  }
+
+  .back-wrapper {
+    display: flex;
+    position: absolute;
+    margin-left: 1rem;
+    margin-top: 1rem;
+  }
+
+  .back-button {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    font-size: 2rem;
+    text-align: center;
+    background-color: transparent;
+    border: none;
+    box-shadow: inset -2px -2px 4px 0 #000, inset 2px 2px 4px 0 #fff;
+    overflow: hidden;
+
+    span {
+      position: relative;
+      z-index: 1;
+      color: var(--text-colour);
+    }
+
+    &:active {
+      opacity: 0.2;
+    }
+  }
+
+  .box-header {
+    padding: 0;
+    margin: 1rem 0 0 0;
+    font-size: 2.2rem;
+  }
+
+  .submit-button {
+    width: 20rem;
+    height: 4rem;
+  }
+
+  .subtext {
+    margin-top: 1.5rem;
+  }
+}

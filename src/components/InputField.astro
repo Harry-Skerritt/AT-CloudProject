@@ -24,7 +24,7 @@ const ariaLabel = {fieldName} + " Input Field"
     <input class="input-field" type={fieldType as any} name={fieldName} id={fieldId} placeholder={placeholder} aria-label={ariaLabel}/>
 </div>
 
-<style>
+<style lang="scss">
     .input-wrapper {
         width: fit-content;
         height: auto;
@@ -70,5 +70,14 @@ const ariaLabel = {fieldName} + " Input Field"
             background-color: rgba(var(--highlight-colour), 0.2);
             box-shadow: 0 0 18px 3px var(--highlight-colour);
         }
+    }
+
+    @media(#{$mobile})
+    {
+      .input-field {
+        width: 300px;
+        height: 40px;
+        border-width: 1px;
+      }
     }
 </style>

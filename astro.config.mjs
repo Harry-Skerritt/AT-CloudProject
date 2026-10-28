@@ -10,6 +10,7 @@ export default defineConfig({
   adapter: cloudflare(),
   //site: "https://omnitask.harryskerritt.co.uk",
   site: "http://localhost:4321",
+  devToolbar: { enabled: false },
 
   vite: {
     css: {
