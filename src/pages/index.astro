@@ -1,8 +1,6 @@
 ---
 import { createSupabaseServerClient } from "../lib/supabase";
-import ErrorBlock from "../components/ErrorBlock.astro";
 import Layout from "../layouts/Layout.astro";
-import InputField from "../components/InputField.astro";
 
 const supabase = createSupabaseServerClient(Astro.request, Astro.cookies);
 const { data } = await supabase.auth.getUser();

@@ -13,3 +13,11 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
     console.log("Service worker activated");
 });
+
+self.addEventListener("fetch", event => {
+    const url = new URL(event.request.url);
+
+    if (url.hostname.includes('supabase.co')) {
+        return;
+    }
+})
