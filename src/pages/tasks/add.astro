@@ -1,0 +1,87 @@
+---
+
+import Layout from "../../layouts/Layout.astro";
+import InputField from "../../components/InputField.astro";---
+
+<Layout pageName="Add Task">
+    <div class="background-blur"/>
+
+    <div class="modal-wrapper">
+        <h1 class="modal-header">Add Task</h1>
+        <form>
+            <input type="text" class="form-text-input" id="task-name" placeholder="New Task..."/>
+
+            <fieldset class="task-meta">
+                <legend>Meta</legend>
+                <label for="task-priority">Priority</label>
+                <select id="task-priority" class="form-data-select">
+                    <option>None</option>
+                    <option>Low</option>
+                    <option>Medium</option>
+                    <option>High</option>
+                </select>
+            </fieldset>
+
+            <fieldset class="due-box">
+                <legend>Deadline</legend>
+                <label for="task-due-date">Due On</label>
+                <input type="date" class="form-date-input" id="task-due-date"/>
+
+                <label for="task-due-time">At</label>
+                <input type="time" class="form-date-input" id="task-due-time"/>
+
+                <label for="task-time">Will take (hours)</label>
+                <input type="number" class="form-number-input" id="task-time"/>
+            </fieldset>
+
+            <fieldset>
+                <legend>Time Taken</legend>
+                <label for="recurring-time">Recurring</label>
+                <input type="checkbox" name="recurring-time" class="form-checkbox"/>
+
+                <div class="form-data-select">
+                    <p class="subtext">Every</p>
+
+                    <select>
+                        <option>Day</option>
+                        <option>Week</option>
+                        <option>Two-Weeks</option>
+                        <option>Month</option>
+                    </select>
+                </div>
+            </fieldset>
+        </form>
+    </div>
+
+</Layout>
+
+<style lang="scss">
+    .modal-wrapper {
+      width: 35%;
+      height: 100%;
+      background: var(--background-colour);
+      border: 1px solid var(--input-background-color);
+      border-radius: 1rem;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 2rem;
+    }
+
+    .modal-header {
+      text-align: left;
+      font-family: var(--font-primary);
+      align-self: flex-start;
+    }
+
+    .form-text-input {
+      width: 100%;
+      height: 2rem;
+      background: var(--input-background-color);
+      border: 1px solid var(--highlight-colour);
+      color: var(--text-colour);
+      border-radius: 0.2rem;
+      padding: 0 0.3rem;
+    }
+</style>

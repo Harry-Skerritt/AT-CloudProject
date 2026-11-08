@@ -1,11 +1,17 @@
 ---
+import { createSupabaseServerClient } from "../lib/supabase.ts";
 const { pathname } = Astro.url;
 
+const supabase = createSupabaseServerClient(Astro.request, Astro.cookies);
+const { data: { user }, error } = await supabase.auth.getUser();
+const isLoggedIn = !!user;
+
 const links = [
-    { name: "Features", href: "/features" },
-    { name: "Support", href: "/support" },
-    { name: "Log In", href: "/auth/signin" }
-]
+    ...(isLoggedIn ? [{ name: "Dashboard", href: "/dashboard" }] : []),
+   // { name: "Features", href: "/features" },
+   // { name: "Support", href: "/support" },
+    { name: "Log In", href: "/auth/signin" } // Todo: Make this be sign out if signed in
+].filter(Boolean);
 
 const isActive = (href: string) => {
     const normalise = (path: string) => path.replace(/\/$/, "");
