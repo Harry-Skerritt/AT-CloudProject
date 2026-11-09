@@ -1,0 +1,63 @@
+---
+
+import Layout from "../layouts/Layout.astro";---
+
+<Layout showHeader={false}>
+
+    <div class="centred">
+        <h1 class="error-code">404</h1>
+        <p class="message">Oops! This page must've been misplaced</p>
+        <a href="/" class="button">Go Home</a>
+    </div>
+
+</Layout>
+
+<style>
+    .centred {
+        align-self: center;
+        justify-self: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .error-code {
+        color: var(--highlight-colour);
+        font-family: var(--font-primary);
+        font-size: 18rem;
+        text-align: center;
+    }
+
+    .message {
+        color: var(--text-colour);
+        font-family: var(--font-primary);
+        font-size: 2rem;
+        text-align: center;
+        margin-top: -17rem;
+    }
+
+    .button {
+        background-color: var(--highlight-colour);
+        width: 12rem;
+        height: 3rem;
+        border-radius: 0.2rem;
+        align-self: center;
+        text-align: center;
+        justify-items: center;
+        color: var(--dark-text);
+        font-family: var(--font-primary);
+        font-size: 1.4rem;
+        text-decoration: none;
+        align-content: center;
+        transition-duration: 0.2s;
+
+        &:hover {
+            transform: scale(1.1);
+        }
+
+        &:active {
+            transform: scale(1.0);
+            opacity: 0.8;
+        }
+    }
+</style>

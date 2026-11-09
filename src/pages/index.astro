@@ -1,30 +1,29 @@
 ---
-import { supabase } from "../lib/supabase";
-import ErrorBlock from "../components/ErrorBlock.astro";
+import { createSupabaseServerClient } from "../lib/supabase";
 import Layout from "../layouts/Layout.astro";
-import Navbar from "../components/Navbar.astro";
 
-const { data: tests, error } = await supabase.from('test').select('*');
+const supabase = createSupabaseServerClient(Astro.request, Astro.cookies);
+const { data } = await supabase.auth.getUser();
+const user = data?.user;
+
+if (!user) {
+    return Astro.redirect("/auth/signin");
+} else {
+    return Astro.redirect("/dashboard");
+}
 ---
 
 <Layout>
-	{tests && tests.length > 0 ? (
-		<ul>
-			{tests.map((item) => (
-				<li>
-					<strong>ID:</strong> {item.id} <br />
-					<small>Date: {item.created_at}</small>
-				</li>
-			))}
-		</ul>
-	) : (
-		<p>No rows found in the test table.</p>
-	)}
+	<h1>Welcome!</h1>
+    <p>Email: {user ? user?.email : "Not Signed In"}</p>
+    <p>User ID: {user ? user?.id : "Not Signed In"}</p>
 
-	{error && <ErrorBlock error={error}/>}
-
+    <form class="signup-form" action="/api/auth/signout" method="post">
+        <button class="submit-button" type="submit">Sign Out</button>
+    </form>
 </Layout>
 
 <style>
 	ul { color: white; }
 </style>
+

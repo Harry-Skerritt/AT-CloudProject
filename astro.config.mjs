@@ -16,10 +16,10 @@ export default defineConfig({
     css: {
       preprocessorOptions: {
         scss: {
-          additionalData: `@use "${path.resolve('./src/styles/variables')}" as *;`
+          loadPaths: [path.resolve('./src/styles')],
+          additionalData: `@use "variables" as *;`
         }
       }
     },
   },
-
 });

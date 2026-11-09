@@ -1,0 +1,206 @@
+---
+
+import Layout from "../../layouts/Layout.astro";
+import InputField from "../../components/InputField.astro";---
+
+<Layout pageName="Add Task">
+    <div class="background-blur"/>
+
+    <div class="modal-wrapper">
+        <h1 class="modal-header">Add Task</h1>
+        <form>
+            <fieldset class="field-set-box">
+                <legend>Details</legend>
+                <div class="form-grid">
+                    <label for="task-name">Task Name</label>
+                    <input type="text" class="form-text-input" id="task-name" placeholder="New Task..."/>
+
+                    <label for="task-priority">Priority</label>
+                    <select id="task-priority" class="form-data-select">
+                        <option>None</option>
+                        <option>Low</option>
+                        <option>Medium</option>
+                        <option>High</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <fieldset class="field-set-box">
+                <legend>Deadline</legend>
+                <div class="form-grid">
+                    <label for="task-due-date">Due On</label>
+                    <input type="date" class="form-date-input" id="task-due-date"/>
+
+                    <label for="task-due-time">At</label>
+                    <input type="time" class="form-date-input" id="task-due-time"/>
+                </div>
+            </fieldset>
+
+            <fieldset class="field-set-box">
+                <legend>Time Taken</legend>
+
+                <div class="form-grid">
+                    <label for="task-time">Will take (hours)</label>
+                    <input type="number" class="form-number-input" id="task-time" value="1" step="0.5" min="0" max="12"/>
+
+                    <label for="recurring-time">Recurring</label>
+                    <input type="checkbox" name="recurring-time" id="recurring-time" class="form-checkbox"/>
+
+                    <span class="subtext recurring-fields">Every</span>
+                    <select class="form-data-select recurring-fields">
+                        <option>Day</option>
+                        <option>Week</option>
+                        <option>Two-Weeks</option>
+                        <option>Month</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <div class="form-grid-btn">
+                <button type="submit" class="form-input-button primary">Add</button>
+                <button type="button" class="form-input-button secondary">Discard</button>
+            </div>
+        </form>
+    </div>
+
+</Layout>
+
+<style lang="scss">
+    .modal-wrapper {
+      width: 35%;
+      height: fit-content;
+      background: var(--background-colour);
+      border: 1px solid var(--input-background-color);
+      border-radius: 1rem;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 2rem 2rem 2rem;
+      box-sizing: border-box;
+    }
+
+    .modal-header {
+      text-align: left;
+      font-family: var(--font-primary);
+      align-self: flex-start;
+      margin-bottom: 1.5rem;
+    }
+
+    form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    fieldset {
+      border: solid 3px var(--input-background-color);
+      border-radius: 0.5rem;
+      padding: 1rem 1.5rem;
+      width: 100%;
+      box-sizing: border-box;
+      margin: 0 0 1.5rem 0;
+      font-family: var(--font-primary);
+    }
+
+    legend {
+      font-family: var(--font-primary);
+      padding: 0 0.8rem;
+      font-weight: bold;
+    }
+
+    .field-set-box {
+      font-size: 1.2rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      align-items: center;
+      gap: 1rem 1.5rem;
+      width: 100%;
+
+      label, .subtext {
+        justify-self: start;
+      }
+    }
+
+    .recurring-fields {
+      display: none;
+    }
+
+    .form-grid-btn {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 2rem;
+      width: 100%;
+    }
+
+    .form-text-input,
+    .form-data-select,
+    .form-date-input,
+    .form-number-input {
+      background: transparent;
+      border: 2px solid var(--highlight-colour);
+      color: var(--text-colour);
+      border-radius: 0.5rem;
+      padding: 0.3rem 0.5rem;
+      font-family: var(--font-primary);
+      font-size: 1rem;
+      width: 100%;
+      box-sizing: border-box;
+
+      &:focus {
+        outline: none;
+        border-width: 3px;
+        box-shadow: 0 0 18px 3px var(--highlight-colour);
+      }
+    }
+
+    .form-input-button {
+      background: transparent;
+      border: 2px solid var(--highlight-colour);
+      color: var(--text-colour);
+      border-radius: 0.5rem;
+      padding: 0.3rem 0.5rem;
+      font-family: var(--font-primary);
+      font-size: 1rem;
+      width: 100%;
+      box-sizing: border-box;
+      transition: all 0.2s;
+
+      &:hover {
+        transform: translateY(-2px) scale(1.05);
+      }
+
+      &:active {
+        transform: translateY(0) scale(1.0);
+      }
+    }
+
+    .primary {
+      background: var(--highlight-colour);
+      color: var(--dark-text);
+      font-size: 1.2rem;
+    }
+
+    .secondary {
+      font-size: 1.2rem;
+    }
+
+    .form-number-input {
+      max-width: 8rem;
+    }
+
+    .form-checkbox {
+      width: 1.2rem;
+      height: 1.2rem;
+      accent-color: var(--highlight-colour);
+      justify-self: start;
+    }
+
+    .subtext {
+      margin: 0;
+    }
+</style>
