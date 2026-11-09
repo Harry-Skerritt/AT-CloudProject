@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "generate-types": "wrangler types"
+    "generate-types": "wrangler types",
+    "dev:worker": "wrangler dev workers/scheduler/src/index.ts --config workers/scheduler/wrangler.jsonc"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.2",
