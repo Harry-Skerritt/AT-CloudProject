@@ -1,14 +1,27 @@
 ---
+import Layout from "../layouts/Layout.astro";
+import {createSupabaseServerClient} from "../lib/supabase";
 
-import Layout from "../layouts/Layout.astro";---
+const supabase = createSupabaseServerClient(Astro.request, Astro.cookies);
+const { data } = await supabase.auth.getUser();
+const user = data?.user;
+---
 
 <Layout pageName="Dashboard">
     <div class="background-blur"/>
 
     <div class="top-bar">
         <a href="/tasks/add" class="button">+ Add Task</a>
+
+        <form class="signup-form" action="/api/auth/signout" method="post">
+            <button class="button" type="submit">Sign Out</button>
+        </form>
     </div>
 
+    <div class="dashboard-body">
+        <h1 class="greeting">Hello <span class="accent">{user?.user_metadata.first_name}</span>!</h1>
+        <hr>
+    </div>
 </Layout>
 
 <style lang="scss">
@@ -18,15 +31,30 @@ import Layout from "../layouts/Layout.astro";---
     box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.2);
     width: 95%;
     height: 2.4rem;
-    margin: 0 auto;
     border-radius: 0.5rem;
     display: flex;
     flex-direction: row;
-    padding: 0.3rem 1rem;
+    padding: 0.8rem 1rem;
     align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 1rem auto 2rem;
+  }
+
+  .signout-form {
+    display: inline;
+    margin: 0;
   }
 
   .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    cursor: pointer;
+
+    min-width: 2rem;
+    min-height: 1rem;
     background: var(--highlight-colour);
     border: solid 2px #A9BB22;
     padding: 0.3rem 1rem;
@@ -34,14 +62,28 @@ import Layout from "../layouts/Layout.astro";---
     text-decoration: none;
     color: var(--input-background-color);
     font-family: var(--font-primary);
+    font-size: 1rem;
     transition: ease-in-out 100ms;
 
     &:hover {
-      transform: translateY(-2);
+      transform: translateY(-2px);
     }
 
     &:active {
       transform: translateY(0);
     }
+  }
+
+  .dashboard-body {
+    width: 95%;
+    margin: 0 auto;
+  }
+
+  .greeting {
+    font-family: var(--font-primary);
+  }
+
+  .accent {
+    color: var(--highlight-colour);
   }
 </style>
