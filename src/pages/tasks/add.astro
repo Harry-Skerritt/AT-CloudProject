@@ -44,10 +44,10 @@ import InputField from "../../components/InputField.astro";---
                     <input type="number" class="form-number-input" id="task-time" value="1" step="0.5" min="0" max="12"/>
 
                     <label for="recurring-time">Recurring</label>
-                    <input type="checkbox" name="recurring-time" id="recurring-time" class="form-checkbox"/>
+                    <input type="checkbox" name="recurring-time" id="recurring-state" class="form-checkbox"/>
 
                     <span class="subtext recurring-fields">Every</span>
-                    <select class="form-data-select recurring-fields">
+                    <select class="form-data-select recurring-fields" id="recurring-time">
                         <option>Day</option>
                         <option>Week</option>
                         <option>Two-Weeks</option>
@@ -57,8 +57,8 @@ import InputField from "../../components/InputField.astro";---
             </fieldset>
 
             <div class="form-grid-btn">
-                <button type="submit" class="form-input-button primary">Add</button>
-                <button type="button" class="form-input-button secondary">Discard</button>
+                <button type="button" id="add-button" class="form-input-button primary">Add</button>
+                <button type="button" id="cancel-button" class="form-input-button secondary">Discard</button>
             </div>
         </form>
     </div>
@@ -204,3 +204,7 @@ import InputField from "../../components/InputField.astro";---
       margin: 0;
     }
 </style>
+
+<script>
+    import "../../scripts/addTask.ts";
+</script>
