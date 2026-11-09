@@ -57,7 +57,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
                 new Request('https://internal-worker/run', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({body}),
+                    body: JSON.stringify(body),
                 })
             );
             workerResult = await workerResponse.json();
