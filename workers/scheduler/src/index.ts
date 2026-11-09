@@ -8,7 +8,16 @@ export default {
 		}
 
 		try {
-			const body = await request.json() as { name?: string };
+			const body = await request.json() as {
+				name: string;
+				priority: number;
+				dueDate: string;
+				dueTime: string;
+				durationHours: number;
+				isRecurring: boolean;
+				frequency: number;
+			};
+
 			console.log("Worker received data: ", body);
 
 			return new Response(
