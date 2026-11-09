@@ -10,5 +10,11 @@
 	},
 	"observability": {
 		"enabled": true
-	}
+	},
+	"services": [
+		{
+			"binding": "SCHEDULER_WORKER",
+			"service": "scheduler"
+		}
+	]
 }
