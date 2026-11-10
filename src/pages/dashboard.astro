@@ -15,16 +15,24 @@ const { data: tasks, error } = await supabase.from("todos").select('*');
     <div class="background-blur"/>
 
     <div class="top-bar">
-        <a href="/tasks/add" class="button">+ Add Task</a>
+        <div class="lhs">
+            <a href="/tasks/add" class="button">+ Add Task</a>
+            <a href="/calendar" class="button">View Calendar</a>
+        </div>
 
-        <form class="signup-form" action="/api/auth/signout" method="post">
-            <button class="button" type="submit">Sign Out</button>
-        </form>
+        <div class="rhs">
+            <form class="signup-form" action="/api/auth/signout" method="post">
+                <button class="button" type="submit">Sign Out</button>
+            </form>
+        </div>
     </div>
 
     <div class="dashboard-body">
-        <h1 class="greeting">Hello <span class="accent">{user?.user_metadata.first_name}</span>!</h1>
-        <hr>
+        <h1 class="greeting">
+            Hello <span class="accent">{user?.user_metadata.first_name}</span>!
+        </h1>
+        <hr class="seperator">
+
 
         {tasks && tasks.map((task: any) => (
                 <TaskDisplay
@@ -58,6 +66,19 @@ const { data: tasks, error } = await supabase.from("todos").select('*');
   .signout-form {
     display: inline;
     margin: 0;
+  }
+
+  .lhs {
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .rhs {
+    height: auto;
   }
 
   .button {
@@ -95,6 +116,12 @@ const { data: tasks, error } = await supabase.from("todos").select('*');
 
   .greeting {
     font-family: var(--font-primary);
+    margin: 0;
+    padding: 0;
+  }
+
+  .seperator {
+    margin-bottom: 2rem;
   }
 
   .accent {

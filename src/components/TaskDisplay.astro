@@ -27,6 +27,7 @@ const priorityString = priority == 1 ? "Low" : priority == 2 ? "Medium" : "High"
 ---
 
 <div class=`task-background ${completed ? "completed" : ""} `>
+    <!-- Todo: Make this trigger a db change -->
     <div class="completed-checkbox">
         <input type="checkbox" checked={completed} disabled={completed} class="completed-input"/>
         <span class="subtext">Completed?</span>

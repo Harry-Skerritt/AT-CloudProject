@@ -16,5 +16,13 @@
 			"binding": "SCHEDULER_WORKER",
 			"service": "scheduler"
 		}
-	]
+	],
+	"queues": {
+		"producers": [
+			{
+				"binding": "TASK_QUEUE",
+				"queue": "task-scheduler-queue"
+			}
+		]
+	}
 }

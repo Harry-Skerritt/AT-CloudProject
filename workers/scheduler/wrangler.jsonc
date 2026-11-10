@@ -10,7 +10,22 @@
 	"observability": {
 		"enabled": true
 	},
-	"upload_source_maps": true
+	"upload_source_maps": true,
+	"queues": {
+		"producers": [
+			{
+				"binding": "TASK_QUEUE",
+				"queue": "task-scheduler-queue"
+			}
+		],
+		"consumers": [
+			{
+				"queue": "task-scheduler-queue",
+				"max_batch_size": 10,
+				"max_batch_timeout": 5
+			}
+		]
+	}
 	/**
 	 * Smart Placement
 	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
