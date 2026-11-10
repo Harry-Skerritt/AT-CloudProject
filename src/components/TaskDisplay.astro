@@ -1,0 +1,244 @@
+---
+import "../styles/global.css";
+import Icon from "./Icon.astro";
+
+interface Props {
+    name: string;
+    dueDate: string;
+    dueTime: string;
+    priority: number;
+    completed?: boolean;
+}
+
+const {
+    name = "Unknown",
+    dueDate = "Unknown",
+    dueTime = "Unknown",
+    priority = 0,
+    completed = false
+} = Astro.props;
+
+const formattedTime = dueTime.slice(0, 5);
+
+const showPriority = priority != 0;
+const priorityIcon = priority == 1 ? "priority-1" : priority == 2 ? "priority-2" : "priority-3";
+const priorityString = priority == 1 ? "Low" : priority == 2 ? "Medium" : "High";
+
+---
+
+<div class=`task-background ${completed ? "completed" : ""} `>
+    <div class="completed-checkbox">
+        <input type="checkbox" checked={completed} disabled={completed} class="completed-input"/>
+        <span class="subtext">Completed?</span>
+    </div>
+
+    <div class="task-data">
+        <h1 class="name">{name}</h1>
+
+        <div class="metadata">
+            <div class="due-meta">
+                <span class="subtext">Due At: </span>
+                <span class="due-date">
+                    <span class="accent">{dueDate} </span>
+                    -
+                    <span class="accent"> {formattedTime}</span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="quick-buttons">
+        { showPriority &&
+                <div class="priority" title=`${priorityString} Priority`>
+                    <Icon name={priorityIcon} class="priority-icon"/>
+                </div>
+        }
+
+
+        <button type="button" class="action-btn view-btn" title=`View Task: ${name} in calendar` aria-label="View Task In Calendar" disabled={completed}>
+            <Icon name="calendar" class="btn-icon"/>
+        </button>
+
+        <button type="button" class="action-btn delete-btn" title=`Delete Task: ${name}` aria-label="Delete Task" disabled={completed}>
+            <Icon name="bin" class="btn-icon"/>
+        </button>
+    </div>
+</div>
+
+
+<style>
+    .task-background {
+        background-color: var(--background-colour);
+        border: 1px solid var(--dark-text);
+        min-height: 3rem;
+        border-radius: 1rem;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        padding: 0.5rem;
+        margin-bottom: 1rem;
+        font-family: var(--font-primary);
+    }
+
+    .completed {
+        opacity: 0.5;
+    }
+
+    .accent {
+        color: var(--highlight-colour);
+        opacity: 0.6;
+    }
+
+    .priority {
+        width: 3rem;
+        height: 3rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .priority-icon {
+        width: 2.4rem;
+        height: 2.4rem;
+    }
+
+    input[type=checkbox] {
+        appearance: none;
+        -webkit-appearance: none;
+        background-color: var(--input-background-color);
+        margin: 0;
+
+        font: inherit;
+        color: currentColor;
+        width: 2rem;
+        height: 2rem;
+        border: 0.15em solid var(--dark-text);
+        border-radius: 0.4rem;
+        transform: translateY(-0.075em);
+        display: grid;
+        place-content: center;
+
+        &::before {
+            content: "";
+            width: 1.2rem;
+            height: 1.2rem;
+            clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+            transform: scale(0);
+            transform-origin: bottom left;
+            transition: 120ms transform ease-in-out;
+            box-shadow: inset 1em 1em var(--input-background-color);
+        }
+
+        &:focus {
+            outline: none;
+            border-width: 3px;
+            box-shadow: 0 0 18px 3px var(--input-background-color);
+        }
+
+        &:disabled {
+            --form-control-color: var(--dark-text);
+            color: var(--dark-text);
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        &:checked {
+            background-color: var(--highlight-colour);
+            border: 0.15em solid var(--input-background-color);
+
+            &::before {
+                transform: scale(1);
+                box-shadow: inset 1em 1em var(--input-background-color);
+            }
+
+            &:focus {
+                outline: none;
+                border-width: 3px;
+                box-shadow: 0 0 18px 3px var(--highlight-colour);
+            }
+        }
+    }
+
+    .completed-checkbox {
+        width: fit-content;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        gap: 1rem;
+        padding-right: 1rem;
+        margin-right: 1rem;
+        height: 90%;
+        border-right: 1px solid var(--dark-text);
+    }
+
+    .task-data {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .name {
+        padding: 0;
+        margin: 0;
+        font-size: 1.7rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .metadata {
+        display: flex;
+        flex-direction: row;
+        gap: 0.2rem;
+        color: var(--dark-text);
+        font-size: 0.9rem;
+    }
+
+    .quick-buttons {
+        display: flex;
+        flex-direction: row;
+        gap: 0.8rem;
+    }
+
+    .action-btn {
+        background: var(--input-background-color);
+        border: 2px solid var(--dark-text);
+        width: 3.2rem;
+        height: 3.2rem;
+        border-radius: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+        transition: all 0.2s ease;
+
+        .btn-icon {
+            width: 1.6rem;
+            height: 1.6rem;
+            transition: transform 0.2s ease;
+        }
+
+        &.view-btn {
+            color: var(--text-colour);
+            &:hover {
+                background-color: var(--input-background-color);
+                color: white;
+                border-color: var(--text-colour);
+                .btn-icon { transform: rotate(-10deg); }
+            }
+        }
+
+        &.delete-btn {
+            color: #f87e7e;
+            &:hover {
+                background-color: #ef4444;
+                color: white;
+                border-color: #ef4444;
+                .btn-icon { transform: scale(1.1) rotate(10deg); }
+            }
+        }
+
+        &:active {
+            transform: scale(0.95);
+        }
+    }
+</style>

@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "generate-types": "wrangler types",
-    "dev:worker": "wrangler dev workers/scheduler/src/index.ts --config workers/scheduler/wrangler.jsonc"
+    "dev:worker": "wrangler dev workers/scheduler/src/index.ts --config workers/scheduler/wrangler.jsonc",
+    "deploy" : "astro build && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.2",

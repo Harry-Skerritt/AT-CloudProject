@@ -1,10 +1,14 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import {createSupabaseServerClient} from "../lib/supabase";
+import TaskDisplay from "../components/TaskDisplay.astro";
 
 const supabase = createSupabaseServerClient(Astro.request, Astro.cookies);
 const { data } = await supabase.auth.getUser();
 const user = data?.user;
+
+const { data: tasks, error } = await supabase.from("todos").select('*');
+
 ---
 
 <Layout pageName="Dashboard">
@@ -21,6 +25,16 @@ const user = data?.user;
     <div class="dashboard-body">
         <h1 class="greeting">Hello <span class="accent">{user?.user_metadata.first_name}</span>!</h1>
         <hr>
+
+        {tasks && tasks.map((task: any) => (
+                <TaskDisplay
+                        name={task.name}
+                        dueDate={task.due_date}
+                        dueTime={task.due_time}
+                        priority={task.priority}
+                        completed={task.is_completed}
+                />
+        ))}
     </div>
 </Layout>
 
