@@ -27,7 +27,7 @@ The front-end of the project is made with:
 - The **[Astro](https://astro.build/)** framework 
 
 The back-end of the project comprises of: 
-- **[Cloudflare Workers](https://www.cloudflare.com/products/workers/)** - FaaS 
+- **[Cloudflare Workers](https://www.cloudflare.com/products/workers/)** - FaaS (For the scheduler along with a [Cloudflare Queue](https://www.cloudflare.com/products/queues/))
 - **[Supabase](https://supabase.com/)** Database and Authentication
 
 *(The project also utlises 'Resend' as an SMTP server, although that is mostly handled through Supabase)*
