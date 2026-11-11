@@ -56,11 +56,11 @@ const priorityString = priority == 1 ? "Low" : priority == 2 ? "Medium" : "High"
         }
 
 
-        <button type="button" class="action-btn view-btn" title=`View Task: ${name} in calendar` aria-label="View Task In Calendar" disabled={completed}>
+        <button type="button" class="action-btn view-btn" title=`View Task: ${name} in calendar` aria-label="View Task In Calendar" disabled> <!-- disabled={completed} -->
             <Icon name="calendar" class="btn-icon"/>
         </button>
 
-        <button type="button" class="action-btn delete-btn" title=`Delete Task: ${name}` aria-label="Delete Task" disabled={completed}>
+        <button type="button" class="action-btn delete-btn" title=`Delete Task: ${name}` aria-label="Delete Task" disabled> <!-- disabled={completed} -->
             <Icon name="bin" class="btn-icon"/>
         </button>
     </div>

@@ -1,0 +1,41 @@
+---
+// From 'https://simplecalendarjs.com/blog/how-to-add-calendar-to-astro-site#option-2-the-vanilla-js-path-recommended'
+import "../styles/global.css";
+const { locale = "en-GB", apiEndpoint = "/api/events" } = Astro.props;
+---
+
+<div
+    id="calendar"
+    data-locale={locale}
+    data-api={apiEndpoint}
+></div>
+
+<script>
+    import SimpleCalendarJs from 'simple-calendar-js';
+    import 'simple-calendar-js/dist/simple-calendar-js.min.css';
+
+    const container = document.getElementById('calendar') as HTMLElement | null;
+    const locale = container?.dataset.locale;
+    const apiEndpoint = container?.dataset.api;
+
+    const calendar = new SimpleCalendarJs(container, {
+        defaultView: 'month',
+        locale,
+        enabledViews: ['month', 'week', 'day'],
+
+        fetchEvents: async (start: Date, end: Date) => {
+            const res = await fetch(
+                `${apiEndpoint}?from=${start.toISOString()}&to=${end.toISOString()}`
+            );
+            return res.json();
+        },
+
+        onEventClick: (event: any) => {
+            console.log('Event clicked:', event);
+        },
+
+        onSlotClick: (date: Date) => {
+            console.log('Slot clicked:', date);
+        },
+    });
+</script>
