@@ -48,13 +48,16 @@ export default {
 
 	// Handle Queue
 	async queue(batch: MessageBatch<any>, env: Env, ctx: ExecutionContext): Promise<void> {
+		console.log(`Count: ${batch.messages.length}`);
 		for (const message of batch.messages)
 		{
 			try {
 				const task = message.body;
-				console.log(`[Scheduler Queue] Processing task: "${task.name}"`);
+				console.log(`[Scheduler Queue] Processing task: "${task.name}"...`);
 
-				// Todo: Scheule here
+				// Debug Timeout Todo: Make this the scheduler
+				await new Promise((resolve) => setTimeout(resolve, 2000));
+				console.log(`[Scheduler Queue] Finished processing: "${task.name}"`);
 
 				message.ack();
 			} catch (err) {
