@@ -1,0 +1,16 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ConnectCalendar from "../components/ConnectCalendar.astro";
+import CalendarWidget from "../components/CalendarWidget.astro";
+
+const googleCookie = Astro.cookies.get('google_connected');
+const isGoogleConnected = !!googleCookie;
+---
+
+<Layout pageName="Calendar">
+    <div class="background-blur"/>
+
+    <CalendarWidget/>
+    <ConnectCalendar googleConnected={isGoogleConnected}/>
+
+</Layout>

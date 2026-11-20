@@ -5,6 +5,9 @@
     --dark-text: #6b7478;
     --input-background-color: #33373A;
 
+    --overdue-background: #FD504D;
+    --overdue-border: #CE4742;
+
 
     --font-primary: "Hammersmith One", sans-serif;
 }

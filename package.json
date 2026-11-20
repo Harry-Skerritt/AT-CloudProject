@@ -12,14 +12,18 @@
     "astro": "astro",
     "generate-types": "wrangler types",
     "dev:worker": "wrangler dev workers/scheduler/src/index.ts --config workers/scheduler/wrangler.jsonc",
-    "deploy" : "astro build && wrangler deploy"
+    "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.2",
     "@astrojs/sitemap": "^3.7.4",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.118.0",
-    "astro": "^7.4.2"
+    "accessible-astro-components": "^5.8.1",
+    "astro": "^7.4.2",
+    "crypto": "^1.0.1",
+    "googleapis": "^189.0.0",
+    "simple-calendar-js": "^3.0.16"
   },
   "devDependencies": {
     "@types/node": "^26.6.5",
