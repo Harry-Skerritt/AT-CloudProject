@@ -1,20 +1,96 @@
 ---
 // From 'https://simplecalendarjs.com/blog/how-to-add-calendar-to-astro-site#option-2-the-vanilla-js-path-recommended'
 import "../styles/global.css";
-const { locale = "en-GB", apiEndpoint = "/api/events" } = Astro.props;
+const { locale = "en-GB", apiEndpoint = "/api/calendar/events" } = Astro.props;
 ---
 
-<div
-    id="calendar"
-    data-locale={locale}
-    data-api={apiEndpoint}
-></div>
+<div class="calendar-shell">
+    <div
+            id="calendar"
+            data-locale={locale}
+            data-api={apiEndpoint}
+            class="calendar"
+    ></div>
+    <p id="calendar-status" class="calendar-status" aria-live="polite"></p>
+</div>
 
+<style lang="scss">
+  .calendar-shell {
+    width: 95%;
+    margin: 0 auto 2rem;
+    font-family: var(--font-primary);
+  }
+
+  .calendar {
+    width: 100%;
+    min-height: 540px;
+    height: 100%;
+    padding: 0.4rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    border: 1px solid color-mix(in srgb, var(--input-background-color) 85%, var(--dark-text) 15%);
+    font-family: var(--font-primary);
+
+    --cal-bg: var(--background-colour);
+    --cal-hover: color-mix(in srgb, var(--highlight-colour) 20%, var(--input-background-color));
+    --cal-toolbar-bg: var(--input-background-color);
+    --cal-text: var(--text-colour);
+    --cal-font-family: var(--font-primary);
+    --cal-primary: color-mix(in srgb, var(--highlight-colour) 70%, var(--input-background-color));
+    --cal-primary-light: color-mix(in srgb, var(--highlight-colour) 18%, var(--input-background-color));
+    --cal-border: color-mix(in srgb, var(--input-background-color) 75%, transparent);
+    --cal-today-bg: color-mix(in srgb, var(--highlight-colour) 12%, var(--input-background-color));
+    --cal-event-bg: var(--highlight-colour);
+
+  }
+
+  .calendar :global(.uc-tooltip-container) {
+    font-size: var(--font-primary);
+  }
+
+  .calendar :global(button) {
+    font-family: var(--font-primary);
+    border-radius: 0.5rem;
+    transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
+  }
+
+  .calendar :global(button:hover) {
+    transform: translateY(-1px);
+    background-color: var(--background-colour);
+  }
+
+  .calendar :global(button.active),
+  .calendar :global(button[aria-pressed="true"]) {
+    color: var(--background-colour);
+    font-weight: 600;
+  }
+
+  .calendar :global(.uc-event-bar) {
+    color: var(--text-colour);
+    margin-left: 0.2rem;
+    font-weight: 500;
+  }
+
+  .calendar-status {
+    margin: 0.6rem 0 0;
+    font-size: 0.9rem;
+    color: var(--dark-text);
+
+    &:empty {
+      display: none;
+    }
+  }
+</style>
 <script>
     import SimpleCalendarJs from 'simple-calendar-js';
     import 'simple-calendar-js/dist/simple-calendar-js.min.css';
 
+    const now = new Date();
+    const minMonthStart = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);
+    let isSnappingBack = false;
+
     const container = document.getElementById('calendar') as HTMLElement | null;
+    const statusEl = document.getElementById("calendar-status");
     const locale = container?.dataset.locale;
     const apiEndpoint = container?.dataset.api;
 
@@ -24,18 +100,52 @@ const { locale = "en-GB", apiEndpoint = "/api/events" } = Astro.props;
         enabledViews: ['month', 'week', 'day'],
 
         fetchEvents: async (start: Date, end: Date) => {
-            const res = await fetch(
-                `${apiEndpoint}?from=${start.toISOString()}&to=${end.toISOString()}`
-            );
-            return res.json();
+            try {
+                const res = await fetch(
+                    `${apiEndpoint}?from=${encodeURIComponent(start.toISOString())}&to=${encodeURIComponent(end.toISOString())}`
+                );
+                const data = await res.json();
+
+                if (!res.ok) {
+                    //@ts-ignore
+                    if (statusEl) statusEl.textContent = data?.error || "Failed to load calendar events.";
+                    return [];
+                }
+
+                if (statusEl) statusEl.textContent = "";
+
+                return (Array.isArray(data) ? data : []).map((ev: any) => ({
+                    ...ev,
+                    start: new Date(ev.start),
+                    end: new Date(ev.end || ev.start),
+                }));
+            } catch {
+                if (statusEl) statusEl.textContent = "Network error loading calendar events.";
+                return [];
+            }
         },
 
         onEventClick: (event: any) => {
-            console.log('Event clicked:', event);
+            if (event?.url) {
+                window.open(event.url, "_blank", "noopener,noreferrer");
+            }
         },
 
         onSlotClick: (date: Date) => {
             console.log('Slot clicked:', date);
         },
+
+        onNavigate: (start: Date) => {
+            if (isSnappingBack) return;
+
+            if (start < minMonthStart) {
+                isSnappingBack = true;
+                calendar.goToToday();
+                requestAnimationFrame(() => {
+                    isSnappingBack = false;
+                });
+            }
+        },
     });
 </script>
+
