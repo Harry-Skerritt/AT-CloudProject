@@ -8,6 +8,7 @@ interface Props {
     dueTime: string;
     priority: number;
     completed?: boolean;
+    overdue?: boolean;
 }
 
 const {
@@ -15,7 +16,8 @@ const {
     dueDate = "Unknown",
     dueTime = "Unknown",
     priority = 0,
-    completed = false
+    completed = false,
+    overdue = false,
 } = Astro.props;
 
 const formattedTime = dueTime.slice(0, 5);
@@ -34,7 +36,16 @@ const priorityString = priority == 1 ? "Low" : priority == 2 ? "Medium" : "High"
     </div>
 
     <div class="task-data">
-        <h1 class="name">{name}</h1>
+        <div class="task-name">
+            <h1 class="name">{name}</h1>
+
+            { overdue &&
+                    <div class="overdue-tag">
+                        <span>Overdue</span>
+                    </div>
+            }
+        </div>
+
 
         <div class="metadata">
             <div class="due-meta">
@@ -49,6 +60,7 @@ const priorityString = priority == 1 ? "Low" : priority == 2 ? "Medium" : "High"
     </div>
 
     <div class="quick-buttons">
+
         { showPriority &&
                 <div class="priority" title=`${priorityString} Priority`>
                     <Icon name={priorityIcon} class="priority-icon"/>
@@ -56,11 +68,11 @@ const priorityString = priority == 1 ? "Low" : priority == 2 ? "Medium" : "High"
         }
 
 
-        <button type="button" class="action-btn view-btn" title=`View Task: ${name} in calendar` aria-label="View Task In Calendar" disabled> <!-- disabled={completed} -->
+        <button type="button" class="action-btn view-btn" title=`View '${name}' in calendar` aria-label="View Task In Calendar" disabled> <!-- disabled={completed} -->
             <Icon name="calendar" class="btn-icon"/>
         </button>
 
-        <button type="button" class="action-btn delete-btn" title=`Delete Task: ${name}` aria-label="Delete Task" disabled> <!-- disabled={completed} -->
+        <button type="button" class="action-btn delete-btn" title=`Delete '${name}'` aria-label="Delete Task" disabled> <!-- disabled={completed} -->
             <Icon name="bin" class="btn-icon"/>
         </button>
     </div>
@@ -70,15 +82,15 @@ const priorityString = priority == 1 ? "Low" : priority == 2 ? "Medium" : "High"
 <style>
     .task-background {
         background-color: var(--background-colour);
-        border: 1px solid var(--dark-text);
         min-height: 3rem;
-        border-radius: 1rem;
         display: flex;
         flex-direction: row;
         align-items: center;
-        padding: 0.5rem;
+        padding: 1rem 0;
         margin-bottom: 1rem;
         font-family: var(--font-primary);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .completed {
@@ -131,7 +143,8 @@ const priorityString = priority == 1 ? "Low" : priority == 2 ? "Medium" : "High"
         }
 
         &:focus {
-            outline: none;
+            outline: 2px dotted var(--highlight-colour);
+            outline-offset: 4px;
             border-width: 3px;
             box-shadow: 0 0 18px 3px var(--input-background-color);
         }
@@ -178,6 +191,12 @@ const priorityString = priority == 1 ? "Low" : priority == 2 ? "Medium" : "High"
         flex: 1;
     }
 
+    .task-name {
+        display: flex;
+        flex-direction: row;
+        gap: 1rem;
+    }
+
     .name {
         padding: 0;
         margin: 0;
@@ -201,7 +220,7 @@ const priorityString = priority == 1 ? "Low" : priority == 2 ? "Medium" : "High"
 
     .action-btn {
         background: var(--input-background-color);
-        border: 2px solid var(--dark-text);
+        border: none;
         width: 3.2rem;
         height: 3.2rem;
         border-radius: 0.5rem;
@@ -211,6 +230,9 @@ const priorityString = priority == 1 ? "Low" : priority == 2 ? "Medium" : "High"
         cursor: pointer;
         padding: 0;
         transition: all 0.2s ease;
+        box-shadow: 2px 2px 10px 0 rgba(255, 255, 255, 0.1) inset, -2px -2px 10px 0 rgba(0, 0, 0, 0.5) inset;
+
+
 
         .btn-icon {
             width: 1.6rem;
@@ -221,10 +243,15 @@ const priorityString = priority == 1 ? "Low" : priority == 2 ? "Medium" : "High"
         &.view-btn {
             color: var(--text-colour);
             &:hover {
-                background-color: var(--input-background-color);
+                background-color: #545b61;
                 color: white;
                 border-color: var(--text-colour);
                 .btn-icon { transform: rotate(-10deg); }
+                transform: translateY(-2px) scale(1.05);
+            }
+
+            &:active {
+                transform: scale(1.0) translateY(0);
             }
         }
 
@@ -235,11 +262,28 @@ const priorityString = priority == 1 ? "Low" : priority == 2 ? "Medium" : "High"
                 color: white;
                 border-color: #ef4444;
                 .btn-icon { transform: scale(1.1) rotate(10deg); }
+                transform: translateY(-2px) scale(1.05);
+            }
+
+            &:active {
+                transform: scale(1.0) translateY(0);
             }
         }
+    }
 
-        &:active {
-            transform: scale(0.95);
-        }
+    .overdue-tag {
+        background-color: var(--overdue-background);
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        line-height: 2;
+        text-align: center;
+        padding: 0 1rem;
+        height: 2rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--overdue-border);
+        font-size: 1.2rem;
+        margin: 0;
     }
 </style>

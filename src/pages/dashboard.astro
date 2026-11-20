@@ -2,6 +2,8 @@
 import Layout from "../layouts/Layout.astro";
 import {createSupabaseServerClient} from "../lib/supabase";
 import TaskDisplay from "../components/TaskDisplay.astro";
+import { Accordion, AccordionItem } from "accessible-astro-components";
+import { partitionTasks, type TaskRow } from "../scripts/taskBuckets";
 
 const supabase = createSupabaseServerClient(Astro.request, Astro.cookies);
 const { data } = await supabase.auth.getUser();
@@ -9,6 +11,9 @@ const user = data?.user;
 
 const { data: tasks, error } = await supabase.from("todos").select('*');
 
+const { overdueTasks, upcomingTasks, otherOpenTasks, completedTasks } = partitionTasks(
+    tasks as TaskRow[] | null
+);
 ---
 
 <Layout pageName="Dashboard">
@@ -33,18 +38,85 @@ const { data: tasks, error } = await supabase.from("todos").select('*');
         </h1>
         <hr class="seperator">
 
+        <Accordion>
+            <AccordionItem name="task-view" title="Overdue" variant="chevron" open={overdueTasks.length > 0}>
+                {overdueTasks.length > 0 ? (
+                    overdueTasks.map((task) => (
+                            <TaskDisplay
+                                    name={task.name}
+                                    dueDate={task.due_date ?? ""}
+                                    dueTime={task.due_time ?? ""}
+                                    priority={task.priority ?? 0}
+                                    completed={Boolean(task.is_completed)}
+                                    overdue={true}
+                            />
+                    ))
+                ) : (
+                        <p class="empty-state">No overdue tasks</p>
+                )}
+            </AccordionItem>
 
-        {tasks && tasks.map((task: any) => (
-                <TaskDisplay
-                        name={task.name}
-                        dueDate={task.due_date}
-                        dueTime={task.due_time}
-                        priority={task.priority}
-                        completed={task.is_completed}
-                />
-        ))}
+            <AccordionItem name="task-view" title="Upcoming (Next 7 Days)" variant="chevron" open={overdueTasks.length <= 0}>
+                {upcomingTasks.length > 0 ? (
+                    upcomingTasks.map((task) => (
+                            <TaskDisplay
+                                    name={task.name}
+                                    dueDate={task.due_date ?? ""}
+                                    dueTime={task.due_time ?? ""}
+                                    priority={task.priority ?? 0}
+                                    completed={Boolean(task.is_completed)}
+                                    overdue={false}
+                            />
+                    ))
+                ) : (
+                        <p class="empty-state">No upcoming tasks this week</p>
+                )}
+            </AccordionItem>
+
+            <AccordionItem name="task-view" title="All" variant="chevron">
+                {otherOpenTasks.length > 0 ? (
+                    otherOpenTasks.map((task) => (
+                            <TaskDisplay
+                                    name={task.name}
+                                    dueDate={task.due_date ?? ""}
+                                    dueTime={task.due_time ?? ""}
+                                    priority={task.priority ?? 0}
+                                    completed={Boolean(task.is_completed)}
+                                    overdue={false}
+                            />
+                    ))
+                ) : (
+                        <p class="empty-state">No open tasks</p>
+                )}
+            </AccordionItem>
+
+            <AccordionItem name="task-view" title="Completed" variant="chevron">
+                {completedTasks.length > 0 ? (
+                    completedTasks.map((task) => (
+                            <TaskDisplay
+                                    name={task.name}
+                                    dueDate={task.due_date ?? ""}
+                                    dueTime={task.due_time ?? ""}
+                                    priority={task.priority ?? 0}
+                                    completed={Boolean(task.is_completed)}
+                                    overdue={false}
+                            />
+                    ))
+                ) : (
+                        <p class="empty-state">No completed tasks yet</p>
+                )}
+            </AccordionItem>
+        </Accordion>
     </div>
 </Layout>
+
+<style is:global>
+    .accordion .title {
+        font-family: var(--font-primary) ;
+        font-size: 1.5rem;
+        color: var(--text-colour);
+    }
+</style>
 
 <style lang="scss">
   .top-bar {
@@ -81,6 +153,13 @@ const { data: tasks, error } = await supabase.from("todos").select('*');
     height: auto;
   }
 
+  .empty-state {
+    text-align: center;
+    font-family: var(--font-primary);
+    color: var(--text-colour);
+    opacity: 0.5;
+  }
+
   .button {
     display: inline-flex;
     align-items: center;
@@ -106,6 +185,11 @@ const { data: tasks, error } = await supabase.from("todos").select('*');
 
     &:active {
       transform: translateY(0);
+    }
+
+    &:focus {
+      outline: 2px solid var(--highlight-colour);
+      outline-offset: 4px;
     }
   }
 
