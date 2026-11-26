@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import Icon from "./Icon.astro";
+import { Toast } from "accessible-astro-components";
 
 interface Props {
     name: string;
@@ -9,6 +10,7 @@ interface Props {
     priority: number;
     completed?: boolean;
     overdue?: boolean;
+    taskID?: string;
 }
 
 const {
@@ -18,6 +20,7 @@ const {
     priority = 0,
     completed = false,
     overdue = false,
+    taskID = "Unknown",
 } = Astro.props;
 
 const formattedTime = dueTime.slice(0, 5);
@@ -28,7 +31,7 @@ const priorityString = priority == 1 ? "Low" : priority == 2 ? "Medium" : "High"
 
 ---
 
-<div class=`task-background ${completed ? "completed" : ""} `>
+<div class:list={['task-background', { completed }]} data-task-id={taskID} data-task-name={name}>
     <!-- Todo: Make this trigger a db change -->
     <div class="completed-checkbox">
         <input type="checkbox" checked={completed} disabled={completed} class="completed-input"/>
@@ -72,7 +75,7 @@ const priorityString = priority == 1 ? "Low" : priority == 2 ? "Medium" : "High"
             <Icon name="calendar" class="btn-icon"/>
         </button>
 
-        <button type="button" class="action-btn delete-btn" title=`Delete '${name}'` aria-label="Delete Task" disabled> <!-- disabled={completed} -->
+        <button type="button" class="action-btn delete-btn" title=`Delete '${name}'` aria-label="Delete Task"> <!-- disabled={completed} -->
             <Icon name="bin" class="btn-icon"/>
         </button>
     </div>
@@ -287,3 +290,105 @@ const priorityString = priority == 1 ? "Low" : priority == 2 ? "Medium" : "High"
         margin: 0;
     }
 </style>
+
+<script>
+    let reloadTimer: number | undefined;
+    function scheduleReload(delayMs = 1100) {
+        window.clearTimeout(reloadTimer);
+        reloadTimer = window.setTimeout(() => {
+            window.location.reload();
+        }, delayMs);
+    }
+
+    document.querySelectorAll<HTMLElement>('.task-background').forEach((taskEl) => {
+        const deleteBtn = taskEl.querySelector<HTMLButtonElement>('.delete-btn');
+        if (!deleteBtn) return;
+
+        deleteBtn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const taskID = taskEl.dataset.taskId;
+            const taskName = taskEl.dataset.taskName;
+
+            if (!taskID || !taskName) {
+                window.toast?.error('Failed to delete task: missing task details', 5000);
+                return;
+            }
+
+            try {
+                const requestUrl = `/api/tasks/delete-task?taskID=${encodeURIComponent(taskID)}`;
+                const res = await fetch(requestUrl, { method: 'DELETE' });
+
+                const result = (await res.json()) as { success?: boolean; error?: string };
+
+                if (!res.ok) {
+                    console.error('Failed to delete task:', result.error ?? res.statusText);
+                    window.toast?.error(`Failed to delete '${taskName}' | Error: ${result.error ?? res.statusText}`, 5000);
+                    return;
+                }
+
+                taskEl.remove();
+                window.toast?.success(`Task '${taskName}' deleted`);
+            } catch (error) {
+                const message = error instanceof Error ? error.message : 'Unknown error';
+                console.error('Error deleting task:', error);
+                window.toast?.error(`Failed to delete '${taskName}' | Error: ${message}`, 5000);
+            }
+        });
+
+        const completedCheckbox = taskEl.querySelector<HTMLInputElement>('.completed-input');
+        if (!completedCheckbox) return;
+
+        completedCheckbox.addEventListener('change', async (e) => {
+            const taskID = taskEl.dataset.taskId;
+            const taskName = taskEl.dataset.taskName;
+            const nextCompleted = completedCheckbox.checked;
+
+            if (!taskID) {
+                completedCheckbox.checked = !nextCompleted;
+                window.toast?.error(`Failed to update '${taskName}': missing taskID`, 5000);
+                return;
+            }
+
+            completedCheckbox.disabled = true;
+
+            try {
+                const res = await fetch('/api/tasks/complete-task', {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ taskID, completed: nextCompleted }),
+                });
+
+                const result = (await res.json()) as { success?: boolean; error?: string };
+
+                if (!res.ok || !result.success) {
+                    completedCheckbox.checked = !nextCompleted;
+                    window.toast?.error(
+                        `Failed to update '${taskName}' | Error: ${result.error ?? res.statusText}`,
+                        5000
+                    );
+                    return;
+                }
+
+                taskEl.classList.toggle('completed', nextCompleted);
+                if (nextCompleted) {
+                    taskEl.querySelector('.overdue-tag')?.remove();
+                }
+
+                window.toast?.success(
+                    nextCompleted ? `Marked '${taskName}' as completed` : `Marked '${taskName}' as incomplete`, 1000
+                );
+
+                scheduleReload();
+            } catch (error) {
+                completedCheckbox.checked = !nextCompleted;
+                const message = error instanceof Error ? error.message : 'Unknown error';
+                console.error('Error toggling task completion:', error);
+                window.toast?.error(`Failed to update '${taskName}' | Error: ${message}`, 5000);
+            } finally {
+                completedCheckbox.disabled = false;
+            }
+        });
+    });
+</script>

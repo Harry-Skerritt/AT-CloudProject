@@ -2,6 +2,7 @@
 import "../styles/global.css"
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
+import { ToastProvider } from "accessible-astro-components";
 
 interface Props {
     pageName?: string
@@ -43,6 +44,7 @@ const pageNameString = pageName ? " - " + pageName : "";
         { showHeader && <Navbar /> }
         <main class="content-wrapper">
             <slot />
+            <ToastProvider />
         </main>
         { showFooter && <Footer /> }
     </body>
