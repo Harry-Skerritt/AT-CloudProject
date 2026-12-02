@@ -9,9 +9,10 @@ const isLoggedIn = !!user;
 
 const links = [
     ...(isLoggedIn ? [{ name: "Dashboard", href: "/dashboard" }] : []),
+    ...(isLoggedIn ? [{ name: "Calendar", href: "/calendar" }] : []),
    // { name: "Features", href: "/features" },
    // { name: "Support", href: "/support" },
-    { name: "Log In", href: "/auth/signin" } // Todo: Make this be sign out if signed in
+    ...(isLoggedIn? [{ name: "Log Out", href: "/auth/signout"}] : [{ name: "Log In", href: "/auth/signin" }])
 ].filter(Boolean);
 
 const isActive = (href: string) => {

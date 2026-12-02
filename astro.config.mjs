@@ -13,6 +13,9 @@ export default defineConfig({
   devToolbar: { enabled: false },
 
   vite: {
+    server: {
+      allowedHosts: ["omni-task"]
+    },
     css: {
       preprocessorOptions: {
         scss: {

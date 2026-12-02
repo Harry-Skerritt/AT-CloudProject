@@ -1,0 +1,38 @@
+---
+import Layout from "../../layouts/Layout.astro";---
+
+<Layout pageName="Sign Out">
+    <div class="background-blur"/>
+
+    <div class="wrapper">
+        <p>Signing you out...</p>
+    </div>
+</Layout>
+
+<style>
+    .wrapper {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    p {
+        font-size: 2rem;
+        font-family: var(--font-primary);
+    }
+</style>
+
+<script>
+    const signout = async () => {
+        const res = await fetch("/api/auth/signout", {
+            method: "POST",
+        });
+
+        if (res.ok) {
+            window.location.assign("/");
+        }
+    };
+
+    signout();
+</script>

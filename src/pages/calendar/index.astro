@@ -1,8 +1,8 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import ConnectCalendar from "../components/ConnectCalendar.astro";
-import CalendarWidget from "../components/CalendarWidget.astro";
-import {googleConnectedCookie} from "../config/siteSettings";
+import Layout from "../../layouts/Layout.astro";
+import ConnectCalendar from "../../components/ConnectCalendar.astro";
+import CalendarWidget from "../../components/CalendarWidget.astro";
+import {googleConnectedCookie} from "../../config/siteSettings";
 
 const googleCookie = Astro.cookies.get(googleConnectedCookie);
 const isGoogleConnected = !!googleCookie;

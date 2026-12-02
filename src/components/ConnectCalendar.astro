@@ -8,7 +8,7 @@ const { googleConnected = false } = Astro.props;
 
 <div class="auth-wrapper">
     <div class=`button-wrapper ${googleConnected ? "connected" : ""}`>
-        <img class="calendar-icon" src="calendar-icons/Google_Calendar_Icon.original.png" alt="Google Calendar Icon"/>
+        <img class="calendar-icon" src="../calendar-icons/Google_Calendar_Icon.original.png" alt="Google Calendar Icon"/>
         <span class="calendar-name">Google Calendar</span>
         { !googleConnected ? (
             <a class="connect-link" href="/api/auth/google">Connect ></a>

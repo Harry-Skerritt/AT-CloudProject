@@ -1,0 +1,33 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ConnectCalendar from "../../components/ConnectCalendar.astro";
+---
+
+<Layout pageName="Relink Calendar">
+    <div class="background-blur"/>
+
+    <div class="no-calendar">
+        <span>An Error Occurred when Connecting to Google</span>
+        <span>Please Reconnect Below</span>
+        <ConnectCalendar googleConnected={false}/>
+    </div>
+
+</Layout>
+
+<style lang="scss">
+
+  .no-calendar {
+    margin: auto;
+    font-family: var(--font-primary);
+    font-size: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.2rem;
+    align-items: center;
+    padding: 2rem;
+    border-radius: 0.3rem;
+    border: 1px solid var(--highlight-colour);
+  }
+
+</style>

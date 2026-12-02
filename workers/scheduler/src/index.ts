@@ -1,5 +1,7 @@
 export interface Env {
 	TASK_QUEUE: Queue<any>;
+	FRONT_END_WORKER: Fetcher;
+	INTERNAL_API_SECRET: string;
 }
 
 export default {
@@ -56,6 +58,16 @@ export default {
 				console.log(`[Scheduler Queue] Processing task: "${task.name}"...`);
 
 				// Debug Timeout Todo: Make this the scheduler
+
+				const response = await env.FRONT_END_WORKER.fetch("https://omni-task/api/test",{
+					headers: {
+						Authorization: `Bearer ${env.INTERNAL_API_SECRET}`,
+					}
+				});
+
+				const reply = await response.json() as { message?: string, error?: string };
+				console.log("Response from front end: '", reply.message ? reply.message : reply.error, "'");
+
 				await new Promise((resolve) => setTimeout(resolve, 2000));
 				console.log(`[Scheduler Queue] Finished processing: "${task.name}"`);
 

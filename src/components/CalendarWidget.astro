@@ -104,9 +104,11 @@ const { locale = "en-GB", apiEndpoint = "/api/calendar/google-events" } = Astro.
                 const res = await fetch(
                     `${apiEndpoint}?from=${encodeURIComponent(start.toISOString())}&to=${encodeURIComponent(end.toISOString())}`
                 );
+                console.log(`${apiEndpoint}?from=${encodeURIComponent(start.toISOString())}&to=${encodeURIComponent(end.toISOString())}`);
                 const data = await res.json();
 
                 if (!res.ok) {
+                    return window.location.replace("/calendar/relink");
                     //@ts-ignore
                     if (statusEl) statusEl.textContent = data?.error || "Failed to load calendar events.";
                     return [];
@@ -121,6 +123,7 @@ const { locale = "en-GB", apiEndpoint = "/api/calendar/google-events" } = Astro.
                 }));
             } catch {
                 if (statusEl) statusEl.textContent = "Network error loading calendar events.";
+                return window.location.replace("/calendar/relink");
                 return [];
             }
         },

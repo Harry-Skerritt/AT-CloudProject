@@ -25,7 +25,13 @@
 				"max_batch_timeout": 5
 			}
 		]
-	}
+	},
+	"services": [
+		{
+			"binding": "FRONT_END_WORKER",
+			"service": "omni-task"
+		}
+	]
 	/**
 	 * Smart Placement
 	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement

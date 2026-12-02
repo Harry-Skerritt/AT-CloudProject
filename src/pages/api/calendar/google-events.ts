@@ -24,7 +24,14 @@ export const GET: APIRoute = async ({ request, cookies, url }) => {
 
     // Get data from google calendar
     const maxResults: number = 100;
-    const accessToken = await getValidGoogleAccessToken(supabase, cookies, user.id);
+    let accessToken;
+
+    try {
+        accessToken = await getValidGoogleAccessToken(supabase, cookies, user.id);
+    } catch (error) {
+        console.error(error);
+        return new Response(JSON.stringify({ error: "An Error Occurred" }), { status: 400 });
+    }
 
     const searchParms = new URLSearchParams({
         timeMin: getFirstDayOfMonth().toISOString(),
