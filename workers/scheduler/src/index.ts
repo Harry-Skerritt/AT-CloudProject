@@ -4,6 +4,88 @@ export interface Env {
 	INTERNAL_API_SECRET: string;
 }
 
+interface ReceivedBody {
+	name: string;
+	priority: number;
+	dueDate: string;
+	dueTime: string;
+	durationHours: number;
+	isRecurring: boolean;
+	frequency: number;
+	userId: string;
+};
+
+function ToISOString(
+	dateString: string,
+	timeString: string,
+): string {
+	const normalisedTime = timeString.length === 5 ? `${timeString}:00` : timeString;
+	const dateTime = new Date(`${dateString}T${normalisedTime}Z`);
+
+	if (Number.isNaN(dateTime.getTime())) {
+		throw new Error("Invalid date or time");
+	}
+
+	return dateTime.toISOString();
+}
+
+// DEBUG
+function AddToISOString(
+	dateString: string,
+	timeString: string,
+	toAdd: number,
+): string {
+	const normalisedTime = timeString.length === 5 ? `${timeString}:00` : timeString;
+	const dateTime = new Date(`${dateString}T${normalisedTime}Z`);
+
+	if (Number.isNaN(dateTime.getTime())) {
+		throw new Error("Invalid date or time");
+	}
+
+	const updatedTime = new Date(dateTime.getTime() + toAdd * 3_600_000);
+	return updatedTime.toISOString();
+}
+
+async function AddToCalendar(
+	task: ReceivedBody,
+	env: Env
+) : Promise<void> {
+	const formData = new FormData();
+	formData.append("summary", task.name);
+	formData.append("startIso", ToISOString(task.dueDate, task.dueTime));
+	formData.append("endIso", AddToISOString(task.dueDate, task.dueTime, task.durationHours));
+	// Duration?
+	formData.append("userId", task.userId);
+
+	const response = await env.FRONT_END_WORKER.fetch(
+		"https://omni-task/api/calendar/google-add-event",
+		{
+			method: "POST",
+			headers: {
+				"Authorization": `Bearer ${env.INTERNAL_API_SECRET}`,
+			},
+			body: formData,
+		});
+
+	const rawBody = await response.text();
+	let parsed: { error?: string; message?: string } | null = null;
+
+	try {
+		parsed = JSON.parse(rawBody) as { error?: string; message?: string };
+	} catch {
+		console.error("Recieved a plain text response")
+	}
+
+	if (!response.ok) {
+		console.error(
+			`Error Adding event to calendar (${response.status}): ${parsed?.error ?? rawBody} | ${parsed?.message ?? ""}`
+		);
+		return;
+	}
+
+	console.log("Calendar event response:", parsed?.message ?? rawBody);
+}
+
 export default {
 	async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
 		// Reject anything BUT POST requests
@@ -15,22 +97,12 @@ export default {
 		}
 
 		try {
-			const body = await request.json() as {
-				name: string;
-				priority: number;
-				dueDate: string;
-				dueTime: string;
-				durationHours: number;
-				isRecurring: boolean;
-				frequency: number;
-			};
-
-			console.log("Worker received data: ", body);
+			const body = await request.json() as ReceivedBody;
 
 			// Enque Data
 			await env.TASK_QUEUE.send(body);
 
-			// Send Response
+			// Send 'Enqueued' Response
 			return new Response(
 				JSON.stringify({
 					success: true,
@@ -54,21 +126,12 @@ export default {
 		for (const message of batch.messages)
 		{
 			try {
-				const task = message.body;
+				const task = message.body as ReceivedBody;
 				console.log(`[Scheduler Queue] Processing task: "${task.name}"...`);
 
-				// Debug Timeout Todo: Make this the scheduler
+				// Add To Calendar - Todo: Make this go through the scheduler first
+				await AddToCalendar(task, env);
 
-				const response = await env.FRONT_END_WORKER.fetch("https://omni-task/api/test",{
-					headers: {
-						Authorization: `Bearer ${env.INTERNAL_API_SECRET}`,
-					}
-				});
-
-				const reply = await response.json() as { message?: string, error?: string };
-				console.log("Response from front end: '", reply.message ? reply.message : reply.error, "'");
-
-				await new Promise((resolve) => setTimeout(resolve, 2000));
 				console.log(`[Scheduler Queue] Finished processing: "${task.name}"`);
 
 				message.ack();

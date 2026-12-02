@@ -21,6 +21,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
             durationHours: number;
             isRecurring: boolean;
             frequency: number;
+            userId?: string;
         };
 
         // Add data to database
@@ -42,14 +43,8 @@ export const POST: APIRoute = async ({ request, cookies }) => {
             throw new Error(insertError.message);
         }
 
-        // Send to Scheduler worker
-        /*fetch(workerUrl, {
-            method: "POST",
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body)
-        }).catch(error => console.error("Worker failed: ", error));*/
+        body.userId = user.id;
 
-        // For testing
         let workerResult = null;
         const schedulerWorker = env.SCHEDULER_WORKER as Fetcher;
         if (schedulerWorker) {

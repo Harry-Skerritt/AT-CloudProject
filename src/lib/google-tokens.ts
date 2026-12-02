@@ -31,7 +31,7 @@ export async function getGoogleTokens(
 // Save tokens to DB
 export async function saveGoogleTokens(
     supabase: ServerSupabaseClient,
-    cookies: AstroCookies,
+    cookies: AstroCookies | null,
     userID: string,
     incoming: GoogleTokens,
 ) {
@@ -63,13 +63,13 @@ export async function saveGoogleTokens(
         throw new Error(`Error saving google token: ${error.message}`);
     }
 
-    setGoogleConnectedCookie(cookies, expiryDate);
+    if (cookies) setGoogleConnectedCookie(cookies, expiryDate);
 }
 
 // Handle refreshing access token
 export async function getValidGoogleAccessToken(
     supabase: ServerSupabaseClient,
-    cookies: AstroCookies,
+    cookies: AstroCookies | null,
     userID: string
 ): Promise<string> {
     // Check the user has connected at least once
