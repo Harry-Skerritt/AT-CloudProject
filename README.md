@@ -20,6 +20,11 @@ Being a PWA the project can be 'installed' as an 'app' on mobile devices, throug
 
 The project can be accessed [here](https://omnitask.harryskerritt.co.uk) *(This is **not** the most up-to-date version)*
 
+### Docs
+
+API Endpoints are documented [here](https://github.com/Harry-Skerritt/AT-CloudProject/blob/master/docs/api.md)
+
+Todo List + Ideas for future expansion are [here](https://github.com/Harry-Skerritt/AT-CloudProject/blob/master/docs/todo.md)
 
 ### Frameworks and Technologies
 
