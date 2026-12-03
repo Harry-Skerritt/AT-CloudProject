@@ -34,7 +34,6 @@ export const POST: APIRoute = async ({ request, url }) => {
 
 
     const formData = await request.formData();
-    console.log("Received form entries:", [...formData.entries()]);
     const userID = formData.get("userId")?.toString();
     if (!userID) {
         return new Response(JSON.stringify({ error: `Invalid user ID: ${userID}` }), {
@@ -82,6 +81,7 @@ export const POST: APIRoute = async ({ request, url }) => {
         }});
     }
 
+    // Make Request
     const endpoint = "https://www.googleapis.com/calendar/v3/calendars/primary/events";
     const res = await fetch(endpoint, {
         method: "POST",

@@ -1,16 +1,22 @@
 # Todo List
 - Link all endpoints to Google Calendar
-  - Delete should also delete from the google calendar
+  - Delete should also delete from the google calendar 
+    - ✅ **Added (Need to test)**
+    - Need to add the Google Event ID to the DB
   - Complete should update the google calendar
 - Add the scheduler 
   - Make the scheduler tell the front end when its done
   - Update the database with successfulness of the scheduling
+  - Update the database with the Google Event ID
 - Mobile Styling
 
 
 # Potential Future Features
 - More complex scheduling
 - Add a seperate google calendar for OmniTask
+- Rewrite API to make more sense
+  - Currently both worker-to-worker endpoints and regular endpoints are in the same API.
+  - Split them up to make separation clearer
 - Add more calendar support
   - Add Microsoft Calendar Support
   - Add a 'webcal' to allow subscription on iPhone & Apple Calendar

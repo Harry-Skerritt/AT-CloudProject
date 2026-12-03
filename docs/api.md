@@ -135,7 +135,30 @@
 ---
 
 <details>
- <summary><code>GET</code> <code><b>/calendar/google-events</b></code> <code>(Get Events from Google Calendar)</code></summary>
+ <summary><code>DELETE</code> <code><b>/calendar/google-delete-event?eventID={eventID}</b></code> <code>(Delete Events from Google Calendar)</code></summary>
+
+##### Parameters
+> | name    | type     | data type | description           |
+> |---------|----------|-----------|-----------------------|
+> | eventID | required | string    | ID of event to delete |
+
+##### Responses
+
+> | http code | content-type       | response                         |
+> |-----------|--------------------|----------------------------------|
+> | `500`     | `application/json` | Failed to connect to supabase    |
+> | `401`     | `application/json` | Unauthorized                     |
+> | `400`     | `application/json` | No event ID                      |
+> | `500`     | `application/json` | Failed to get google credentials |
+> | `500`     | `application/json` | Google API Error                 |
+> | `200`     | `application/json` | success                          |
+
+</details>
+
+---
+
+<details>
+ <summary><code>GET</code> <code><b>/calendar/google-events?from={from}&to={to}</b></code> <code>(Get Events from Google Calendar)</code></summary>
 
 ##### Parameters
 > | name | type     | data type | description             |
@@ -182,7 +205,7 @@
 ---
 
 <details>
- <summary><code>DELETE</code> <code><b>/tasks/delete-task</b></code> <code>(Deletes a task on supabase)</code></summary>
+ <summary><code>DELETE</code> <code><b>/tasks/delete-task?taskID={taskID}</b></code> <code>(Deletes a task on supabase)</code></summary>
 
 ##### Parameters
 > | name      | type     | data type | description                  |
@@ -191,13 +214,14 @@
 
 ##### Responses
 
-> | http code | content-type       | response                                     |
-> |-----------|--------------------|----------------------------------------------|
-> | `401`     | `application/json` | Unauthorized                                 |
-> | `400`     | `application/json` | Missing taskID                               |
-> | `401`     | `application/json` | `success: false, error: deleteError.message` |
-> | `200`     | `application/json` | `success: true`                              |
-> | `500`     | `application/json` | `success: false, error: error.message`       |
+> | http code | content-type       | response                                                                                   |
+> |-----------|--------------------|--------------------------------------------------------------------------------------------|
+> | `401`     | `application/json` | Unauthorized                                                                               |
+> | `400`     | `application/json` | Missing taskID                                                                             |
+> | `401`     | `application/json` | `success: false, error: deleteError.message`                                               |
+> | `200`     | `application/json` | `success: true`                                                                            |
+> | `500`     | `application/json` | `success: false, error: error.message`                                                     |
+> | `500`     | `application/json` | `success: false, error: Google Calendar delete failed (${calendarRes.status}): ${errText}` |
 
 </details>
 
