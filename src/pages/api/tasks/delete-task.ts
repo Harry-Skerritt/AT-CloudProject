@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { CreateSupabaseServerClient } from "../../../lib/supabase.ts";
+import {DeleteFromGoogleCalendar} from "../../../lib/google-delete-event.ts";
 
 export const DELETE: APIRoute = async ({ request, cookies, url }) => {
     try {
@@ -37,16 +38,14 @@ export const DELETE: APIRoute = async ({ request, cookies, url }) => {
         // Delete from google calendar
         if (event?.google_cal_id)
         {
-            const calendarRes = await fetch(`/api/calendar/google-delete-event?${encodeURIComponent(event.google_cal_id)}`);
-            if (!calendarRes.ok && calendarRes.status !== 404 || calendarRes.status === 410) {
-                const errText = await calendarRes.text()
-                return new Response(JSON.stringify({ success: false, error: `Google Calendar delete failed (${calendarRes.status}): ${errText}` }), {
-                    status: 500,
-                    headers: { "content-type": "application/json"
-                    }
-                });
+            try {
+                await DeleteFromGoogleCalendar(supabase, event.google_cal_id, user.id, cookies);
+            } catch (error: any)
+            {
+                throw new Error("Failed to delete task from Google");
             }
         }
+
 
         // Delete from db
         const { error: deleteError } = await supabase
@@ -60,6 +59,7 @@ export const DELETE: APIRoute = async ({ request, cookies, url }) => {
         }
 
         return new Response(JSON.stringify({ success: true }),  { status: 200 });
+
     } catch (error: any) {
         return new Response(JSON.stringify({ success: false, error: error.message }), { status: 500 });
     }

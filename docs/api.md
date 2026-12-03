@@ -108,29 +108,6 @@
 ## Calendar
 
 <details>
- <summary><code>DELETE</code> <code><b>/calendar/google-delete-event?eventID={eventID}</b></code> <code>(Delete Events from Google Calendar)</code></summary>
-
-##### Parameters
-> | name    | type     | data type | description           |
-> |---------|----------|-----------|-----------------------|
-> | eventID | required | string    | ID of event to delete |
-
-##### Responses
-
-> | http code | content-type       | response                         |
-> |-----------|--------------------|----------------------------------|
-> | `500`     | `application/json` | Failed to connect to supabase    |
-> | `401`     | `application/json` | Unauthorized                     |
-> | `400`     | `application/json` | No event ID                      |
-> | `500`     | `application/json` | Failed to get google credentials |
-> | `500`     | `application/json` | Google API Error                 |
-> | `200`     | `application/json` | success                          |
-
-</details>
-
----
-
-<details>
  <summary><code>GET</code> <code><b>/calendar/google-events?from={from}&to={to}</b></code> <code>(Get Events from Google Calendar)</code></summary>
 
 ##### Parameters
@@ -226,3 +203,22 @@
 </details>
 
 ---
+
+<details>
+ <summary><code>POST</code> <code><b>/tasks/apply-task</b></code> <code>(Adds a scheduled task to google calendar + updated supabase)</code></summary>
+
+##### Parameters
+> | name          | type       | data type     | description                                 |
+> |---------------|------------|---------------|---------------------------------------------|
+> | body          | required   | FormattedTask | The formatted task recieved from the worker |
+
+##### Responses
+
+> | http code | content-type       | response                                    |
+> |-----------|--------------------|---------------------------------------------|
+> | `400`     | `application/json` | Missing required scheduled task fields      |
+> | `500`     | `application/json` | Missing SUPABASE_URL or SUPABASE_SECRET_KEY |
+> | `500`     | `application/json` | Failed to schedule task                     |
+> | `200`     | `application/json` | `success: true`                             |
+
+</details>

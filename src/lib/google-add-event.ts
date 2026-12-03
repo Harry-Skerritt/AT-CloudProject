@@ -20,9 +20,9 @@ export async function AddToGoogleCalendar(
     let accessToken;
     try {
         accessToken = await getValidGoogleAccessToken(supabase, cookies, task.userId);
-    } catch (err: any) {
-        console.error(err.message);
-        throw new Error(`Failed to get Google credentials: ${err.message}`);
+    } catch (error: any) {
+        console.error(error.message);
+        throw new Error(`Failed to get Google credentials: ${error.message}`);
     }
 
     // Build Payload
