@@ -1,10 +1,10 @@
 import type { APIRoute } from "astro";
-import { createSupabaseServerClient } from "../../../lib/supabase.ts";
+import { CreateSupabaseServerClient } from "../../../lib/supabase.ts";
 
 export const DELETE: APIRoute = async ({ request, cookies, url }) => {
     try {
         // Check user is logged in
-        const supabase = createSupabaseServerClient(request, cookies);
+        const supabase = CreateSupabaseServerClient(request, cookies);
         const { data: userData, error:userError } = await supabase.auth.getUser();
         const user = userData?.user;
 

@@ -1,5 +1,5 @@
 import type { APIRoute} from "astro";
-import { createSupabaseServerClient } from "../../../lib/supabase.ts";
+import { CreateSupabaseServerClient } from "../../../lib/supabase.ts";
 
 export const POST: APIRoute = async ({ request, cookies, redirect }) => {
     const formData = await request.formData();
@@ -9,7 +9,7 @@ export const POST: APIRoute = async ({ request, cookies, redirect }) => {
 
     if (!firstname || !email || !password) return new Response("All Fields are required", { status: 400 });
 
-    const supabase = createSupabaseServerClient(request, cookies);
+    const supabase = CreateSupabaseServerClient(request, cookies);
 
     const { error } = await supabase.auth.signUp({
         email,

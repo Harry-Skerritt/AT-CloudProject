@@ -1,10 +1,10 @@
 import type { APIRoute } from "astro";
 import {getValidGoogleAccessToken} from "../../../lib/google-tokens.ts";
-import {createSupabaseServerClient} from "../../../lib/supabase.ts";
+import {CreateSupabaseServerClient} from "../../../lib/supabase.ts";
 
 export const DELETE: APIRoute = async ({ request, cookies, url }) => {
     // Connect To Supabase
-    const supabase = createSupabaseServerClient(request, cookies);
+    const supabase = CreateSupabaseServerClient(request, cookies);
     if (!supabase) {
         return new Response(JSON.stringify({ error: "Failed to connect to supabase"}),{
             status: 500,

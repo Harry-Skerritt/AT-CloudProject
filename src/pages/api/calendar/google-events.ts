@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import type { GoogleCalendarEventRaw, CalendarEventItem } from "../../../lib/google-types.ts";
-import { createSupabaseServerClient } from "../../../lib/supabase";
+import { CreateSupabaseServerClient } from "../../../lib/supabase";
 import { getValidGoogleAccessToken } from "../../../lib/google-tokens.ts";
 
 
@@ -11,7 +11,7 @@ function getFirstDayOfMonth(date: Date = new Date()): Date {
 
 export const GET: APIRoute = async ({ request, cookies, url }) => {
     // Connect the superbase and retrieve user
-    const supabase = createSupabaseServerClient(request, cookies);
+    const supabase = CreateSupabaseServerClient(request, cookies);
     const { data: userData } = await supabase.auth.getUser();
     const user = userData?.user;
 

@@ -108,33 +108,6 @@
 ## Calendar
 
 <details>
- <summary><code>POST</code> <code><b>/calendar/google-add-event</b></code> <code>(Add Event To Google Calendar)</code></summary>
-
-##### Parameters
-> | name                | type     | data type             | description                     |
-> |---------------------|----------|-----------------------|---------------------------------|
-> | Internal Api Secret | required | Authentication Header | -                               |
-> | summary             | required | FormData (string)     | Title of Event                  |
-> | startIso            | required | FormData (string)     | ISO String of start date & time |
-> | endIso              | required | FormData (string)     | ISO String of end date & time   |
-
-##### Responses
-
-> | http code | content-type            | response                          |
-> |-----------|-------------------------|-----------------------------------|
-> | `401`     | `application/json`      | Unauthorized                      |
-> | `500`     | `application/json`      | Missing supabase credentials      |
-> | `500`     | `application/json`      | Failed to connect to supabase     |
-> | `400`     | `application/json`      | Invalid user ID: `${userID}`      |
-> | `500`     | `application/json`      | Failed to get google credentials  |
-> | `500`     | `application/json`      | Google API Error                  |
-> | `200`     | `application/json`      | success                           |
-
-</details>
-
----
-
-<details>
  <summary><code>DELETE</code> <code><b>/calendar/google-delete-event?eventID={eventID}</b></code> <code>(Delete Events from Google Calendar)</code></summary>
 
 ##### Parameters

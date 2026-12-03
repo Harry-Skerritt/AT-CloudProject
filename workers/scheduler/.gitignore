@@ -160,7 +160,7 @@ dist
 
 # wrangler project
 
-.dev.vars*
+.dev.vars.unused
 !.dev.vars.example
 .env*
 !.env.example

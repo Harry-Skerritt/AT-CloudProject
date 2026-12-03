@@ -1,7 +1,7 @@
 import { createServerClient, parseCookieHeader } from '@supabase/ssr';
 import type { AstroCookies } from "astro";
 
-export const createSupabaseServerClient = (request: Request, cookies: AstroCookies) => {
+export const CreateSupabaseServerClient = (request: Request, cookies: AstroCookies) => {
     return createServerClient(
         import.meta.env.SUPABASE_URL,
         import.meta.env.SUPABASE_ANON_KEY,

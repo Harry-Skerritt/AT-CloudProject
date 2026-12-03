@@ -1,19 +1,9 @@
+import {FormattedTask, RawTask} from "../../../src/shared/types";
+
 export interface Env {
 	TASK_QUEUE: Queue<any>;
 	FRONT_END_WORKER: Fetcher;
-	INTERNAL_API_SECRET: string;
 }
-
-interface ReceivedBody {
-	name: string;
-	priority: number;
-	dueDate: string;
-	dueTime: string;
-	durationHours: number;
-	isRecurring: boolean;
-	frequency: number;
-	userId: string;
-};
 
 function ToISOString(
 	dateString: string,
@@ -46,46 +36,6 @@ function AddToISOString(
 	return updatedTime.toISOString();
 }
 
-async function AddToCalendar(
-	task: ReceivedBody,
-	env: Env
-) : Promise<void> {
-	const formData = new FormData();
-	formData.append("summary", task.name);
-	formData.append("startIso", ToISOString(task.dueDate, task.dueTime));
-	formData.append("endIso", AddToISOString(task.dueDate, task.dueTime, task.durationHours));
-	// Duration?
-	formData.append("userId", task.userId);
-
-	const response = await env.FRONT_END_WORKER.fetch(
-		"https://omni-task/api/calendar/google-add-event",
-		{
-			method: "POST",
-			headers: {
-				"Authorization": `Bearer ${env.INTERNAL_API_SECRET}`,
-			},
-			body: formData,
-		});
-
-	const rawBody = await response.text();
-	let parsed: { error?: string; message?: string } | null = null;
-
-	try {
-		parsed = JSON.parse(rawBody) as { error?: string; message?: string };
-	} catch {
-		console.error("Recieved a plain text response")
-	}
-
-	if (!response.ok) {
-		console.error(
-			`Error Adding event to calendar (${response.status}): ${parsed?.error ?? rawBody} | ${parsed?.message ?? ""}`
-		);
-		return;
-	}
-
-	console.log("Calendar event response:", parsed?.message ?? rawBody);
-}
-
 export default {
 	async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
 		// Reject anything BUT POST requests
@@ -97,7 +47,7 @@ export default {
 		}
 
 		try {
-			const body = await request.json() as ReceivedBody;
+			const body = await request.json() as RawTask;
 
 			// Enque Data
 			await env.TASK_QUEUE.send(body);
@@ -126,14 +76,35 @@ export default {
 		for (const message of batch.messages)
 		{
 			try {
-				const task = message.body as ReceivedBody;
+				const task = message.body as RawTask;
 				console.log(`[Scheduler Queue] Processing task: "${task.name}"...`);
 
-				// Add To Calendar - Todo: Make this go through the scheduler first
-				await AddToCalendar(task, env);
+				// Fake a scheduled task Todo: Implement the scheduler
+				const scheduledTask: FormattedTask = {
+					summary: task.name,
+					startISO: ToISOString(task.dueDate, task.dueTime),
+					endISO: AddToISOString(task.dueDate, task.dueTime, task.durationHours),
+					timeZone: "Europe/London",
+					userId: task.userId,
+					taskId: task.taskId,
+				};
+
+				const res = await env.FRONT_END_WORKER.fetch(
+					"https://omni-task/api/tasks/apply-task",
+					{
+						method: "POST",
+						headers: { "Content-Type": "application/json" },
+						body: JSON.stringify(scheduledTask),
+					}
+				);
+
+				if (!res.ok) {
+					const errorText = await res.text();
+					throw new Error(`API Failed: ${errorText}`);
+				}
+
 
 				console.log(`[Scheduler Queue] Finished processing: "${task.name}"`);
-
 				message.ack();
 			} catch (err) {
 				console.error("Failed to process queued task:", err);

@@ -1,7 +1,7 @@
 import type { AstroCookies } from "astro";
-import type { createSupabaseServerClient } from "./supabase";
+import type { CreateSupabaseServerClient } from "./supabase";
 import {googleConnectedCookie} from "../config/siteSettings.ts";
-type ServerSupabaseClient = ReturnType<typeof createSupabaseServerClient>;
+type ServerSupabaseClient = ReturnType<typeof CreateSupabaseServerClient>;
 
 export interface GoogleTokens {
     access_token?: string | null;

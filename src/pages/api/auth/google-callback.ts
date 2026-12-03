@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import {googleOAuthStateCookie, googleRedirectUri} from "../../../config/siteSettings.ts";
 import { saveGoogleTokens, type GoogleTokens } from "../../../lib/google-tokens.ts";
-import { createSupabaseServerClient } from "../../../lib/supabase.ts";
+import { CreateSupabaseServerClient } from "../../../lib/supabase.ts";
 
 // API Route for the google auth callback to exchange code for token
 export const GET: APIRoute = async ({ url, cookies, redirect, request }) => {
@@ -30,7 +30,7 @@ export const GET: APIRoute = async ({ url, cookies, redirect, request }) => {
     cookies.delete(googleOAuthStateCookie, { path: "/" });
 
     // Get User from DB
-    const supabase = createSupabaseServerClient(request, cookies);
+    const supabase = CreateSupabaseServerClient(request, cookies);
     const { data: userData, error: userError } = await  supabase.auth.getUser();
     const user = userData.user;
 
