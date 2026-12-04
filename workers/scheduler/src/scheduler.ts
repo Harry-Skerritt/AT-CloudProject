@@ -1,6 +1,12 @@
 import {FormattedTask, RawTask, FreeBusyParams, BusySlots, TimeSlot, TimeSlotMs} from "../../../shared/types";
 import { Env } from "./index";
-import {minTimeBeforeDeadline, nowOffset, timeZone} from "../../../shared/siteSettings";
+import {
+	minTimeBeforeDeadline,
+	nowOffset,
+	timeZone, workdayEndTimeH, workdayEndTimeM,
+	workdayStartTimeH,
+	workdayStartTimeM
+} from "../../../shared/siteSettings";
 
 // Helpers
 // Converts Date String and Time String to an ISO String
@@ -81,30 +87,12 @@ export async function GetBusySlots(minTime: string, maxTime: string, userId: str
 	}
 
 	const busyJson = await busyRes.json() as { success: boolean, busySlots: BusySlots };
+	console.log(busyJson.busySlots);
+	console.log(`Found '${busyJson.busySlots.slots.length}' busy slots`);
 	return busyJson.busySlots;
 }
 
-
-
-export function FindTimeSlot(
-	minTime: string, maxTime: string, duration: number, busySlots: BusySlots, env: Env
-): TimeSlot | null {
-
-	const searchStartMS = new Date(minTime).getTime();
-	const searchEndMS = new Date(maxTime).getTime();
-	const durationMS = duration * 3_600_000;
-
-	// Check everything is valid
-	if (
-		Number.isNaN(searchStartMS) ||
-		Number.isNaN(searchEndMS) ||
-		Number.isNaN(durationMS) ||
-		durationMS <= 0 ||
-		searchEndMS <= searchStartMS
-	) {
-		return null;
-	}
-
+export function OrganiseSlots(busySlots: BusySlots): Array<TimeSlotMs> {
 	// Sort Busy Slots
 	const sorted = busySlots.slots
 		.map((slot): TimeSlotMs => ({
@@ -113,10 +101,11 @@ export function FindTimeSlot(
 		}))
 		.filter((b) =>
 			!Number.isNaN(b.startMs) &&
-			Number.isNaN(b.endMs) &&
+			!Number.isNaN(b.endMs) &&
 			b.endMs > b.startMs
 		)
 		.sort((a, b) => a.startMs - b.startMs || a.endMs - b.endMs);
+
 
 	// Combine Overlapping Slots
 	const merged: Array<TimeSlotMs> = [];
@@ -129,9 +118,90 @@ export function FindTimeSlot(
 		}
 	}
 
-	// Find a slot
+	return merged;
+}
 
-	return { timeStartISO: new Date().toISOString(), timeEndISO: new Date().toISOString() };
+export function FindTimeSlot(
+	startTime: string, endTime: string, duration: number, busySlots: BusySlots, env: Env
+): TimeSlot | null {
+
+	console.log("[Scheduler Queue] Finding a slot...")
+
+	// Convert time to MS
+	const durationMs = duration * 3_600_000;
+	const searchStartMs = new Date(startTime).getTime();
+	const searchEndMs = new Date(endTime).getTime();
+
+	// Validate times
+	if (
+		Number.isNaN(searchStartMs) ||
+		Number.isNaN(searchEndMs) ||
+		durationMs <= 0 ||
+		searchEndMs <= searchStartMs
+	) {
+		return null;
+	}
+
+
+	const mergedSlots = OrganiseSlots(busySlots);
+	let cursor = searchStartMs;
+	const day = new Date(cursor);
+	day.setHours(0, 0, 0, 0);
+
+	while (cursor < searchEndMs) {
+		// Get bounds of current work day
+		const dayStart = new Date(
+			day.getFullYear(), day.getMonth(), day.getDate(),
+			workdayStartTimeH, workdayStartTimeM, 0, 0
+		).getTime();
+
+		const dayEnd = new Date(
+			day.getFullYear(), day.getMonth(), day.getDate(),
+			workdayEndTimeH, workdayEndTimeM, 0, 0
+		).getTime();
+
+		if (dayStart >= searchEndMs) break; // Passed end of window
+
+
+		let current = Math.max(cursor, dayStart);
+		const windowEnd = Math.min(dayEnd, searchEndMs);
+
+		if (current < windowEnd) {
+			// Find a gap in the busy slots
+			for (const slot of mergedSlots) {
+				if (slot.endMs < current) continue;
+				if (slot.startMs >= windowEnd) break;
+
+				if (slot.startMs > current && slot.startMs - current >= durationMs) {
+					return {
+						timeStartISO: new Date(current).toISOString(),
+						timeEndISO: new Date(current + durationMs).toISOString()
+					};
+				}
+
+				current = Math.max(current, slot.endMs);
+				if (current >= windowEnd) break;
+			}
+
+			// Check after busy windows
+			if (current < windowEnd && windowEnd - current >= durationMs) {
+				return {
+					timeStartISO: new Date(current).toISOString(),
+					timeEndISO: new Date(current + durationMs).toISOString()
+				};
+			}
+		}
+
+		// Advance Day
+		day.setDate(day.getDate() + 1);
+		cursor = new Date(
+			day.getFullYear(), day.getMonth(), day.getDate(),
+			workdayStartTimeH, workdayStartTimeM, 0, 0
+		).getTime();
+	}
+
+	// No Slot
+	return null;
 }
 
 // Main Scheudling Function
@@ -143,20 +213,18 @@ export async function ScheduleTask(task: RawTask, env: Env) {
 		throw new Error("Missing UserID");
 	}
 
-	const minTime = new Date(new Date().getTime() + (nowOffset * 3_600_000)).toISOString();
-	const maxTime = AddToISOString(task.dueDate, task.dueTime, -minTimeBeforeDeadline);
+	const minTime = new Date(new Date().getTime() + (nowOffset * 3_600_000)).toISOString(); 	// From Now
+	const maxTime = AddToISOString(task.dueDate, task.dueTime, -minTimeBeforeDeadline); 		// Before Deadline
 
 	const busySlots = await GetBusySlots(minTime, maxTime, userId, env);
 	const timeSlot = FindTimeSlot(minTime, maxTime, task.durationHours, busySlots, env);
 
-	console.log(busySlots);
+	if (!timeSlot) return; // Todo: Handle no slot being found
 
-
-	// Fake a scheduled task Todo: Implement the scheduler
 	const scheduledTask: FormattedTask = {
 		summary: task.name,
-		startISO: ToISOString(task.dueDate, task.dueTime),
-		endISO: AddToISOString(task.dueDate, task.dueTime, task.durationHours),
+		startISO: timeSlot?.timeStartISO ? timeSlot.timeStartISO : "",
+		endISO: timeSlot?.timeEndISO ? timeSlot.timeEndISO : "",
 		timeZone: timeZone,
 		userId: task.userId,
 		taskId: task.taskId,
