@@ -40,7 +40,12 @@ export async function AddToGoogleCalendar(
             title: "OmniTask",
             url: siteUrl
         },
-        colorId: "10"
+        colorId: "10",
+        extendedProperties: {
+            private: {
+                createdByApp: "true",
+            },
+        },
     };
 
     // Make request

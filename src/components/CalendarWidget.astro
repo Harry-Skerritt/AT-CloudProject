@@ -81,6 +81,7 @@ const { locale = "en-GB", apiEndpoint = "/api/calendar/google-events" } = Astro.
     }
   }
 </style>
+
 <script>
     import SimpleCalendarJs from 'simple-calendar-js';
     import 'simple-calendar-js/dist/simple-calendar-js.min.css';
@@ -96,8 +97,13 @@ const { locale = "en-GB", apiEndpoint = "/api/calendar/google-events" } = Astro.
 
     const calendar = new SimpleCalendarJs(container, {
         defaultView: 'month',
+        weekStartsOn: 1,
         locale,
         enabledViews: ['month', 'week', 'day'],
+        use24Hour: true,
+        showTooltips: false,
+        autoContrastText: true,
+        contrastLevel: "medium",
 
         fetchEvents: async (start: Date, end: Date) => {
             try {
@@ -120,11 +126,11 @@ const { locale = "en-GB", apiEndpoint = "/api/calendar/google-events" } = Astro.
                     ...ev,
                     start: new Date(ev.start),
                     end: new Date(ev.end || ev.start),
+                    color: ev.createdByApp ? "#E6FF2B" : "#4285F4",
                 }));
             } catch {
                 if (statusEl) statusEl.textContent = "Network error loading calendar events.";
                 return window.location.replace("/calendar/relink");
-                return [];
             }
         },
 
@@ -132,10 +138,6 @@ const { locale = "en-GB", apiEndpoint = "/api/calendar/google-events" } = Astro.
             if (event?.url) {
                 window.open(event.url, "_blank", "noopener,noreferrer");
             }
-        },
-
-        onSlotClick: (date: Date) => {
-            console.log('Slot clicked:', date);
         },
 
         onNavigate: (start: Date) => {
