@@ -40,8 +40,7 @@ export const DELETE: APIRoute = async ({ request, cookies, url }) => {
         {
             try {
                 await DeleteFromGoogleCalendar(supabase, event.google_cal_id, user.id, cookies);
-            } catch (error: any)
-            {
+            } catch (error: any) {
                 throw new Error("Failed to delete task from Google");
             }
         }

@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { CreateSupabaseServerClient } from "../../../lib/supabase.ts";
+import {CompleteOnGoogleCalendar} from "../../../lib/google-complete-event.ts";
 
 export const PATCH: APIRoute = async ({ request, cookies }) => {
     try {
@@ -33,6 +34,30 @@ export const PATCH: APIRoute = async ({ request, cookies }) => {
                 JSON.stringify({ success: false, error: updateError.message }),
                 { status: 500 }
             );
+        }
+
+        // Get EventID from DB
+        const { data: event, error: fetchError } = await supabase
+            .from("todos")
+            .select("google_cal_id, name")
+            .eq('id', body.taskID)
+            .eq("user_id", user.id)
+            .maybeSingle();
+
+        if (fetchError) {
+            return new Response(JSON.stringify({ success: false, error: fetchError }), {
+                status: 500,
+                headers: { "content-type": "application/json"
+                }
+            });
+        }
+
+
+        // Update on Google Calendar
+        try {
+            await CompleteOnGoogleCalendar(supabase, event?.google_cal_id, event?.name, user.id, cookies);
+        } catch (error: any) {
+            throw new Error("Failed to complete task on Google");
         }
 
         return new Response(JSON.stringify({ success: true, completed: body.completed }), { status: 200 });
