@@ -8,29 +8,10 @@ import {
 	workdayStartTimeH,
 	workdayStartTimeM
 } from "../../../shared/siteSettings";
-
-// Helpers
-// Converts Date String and Time String to an ISO String
-export function ToISOString(
-	dateString: string,
-	timeString: string,
-): string {
-	const normalisedTime = timeString.length === 5 ? `${timeString}:00` : timeString;
-	const dateTime = new Date(`${dateString}T${normalisedTime}Z`);
-
-	if (Number.isNaN(dateTime.getTime())) {
-		throw new Error("Invalid date or time");
-	}
-
-	return dateTime.toISOString();
-}
+import {FindRecurringTimeSlot} from "./recurringScheduler";
 
 // Converts a Date String, Time String and Time offset into an ISO String
-export function AddToISOString(
-	dateString: string,
-	timeString: string,
-	toAdd: number,
-): string {
+export function AddToISOString(dateString: string, timeString: string, toAdd: number): string {
 	const normalisedTime = timeString.length === 5 ? `${timeString}:00` : timeString;
 	const dateTime = new Date(`${dateString}T${normalisedTime}Z`);
 
@@ -41,7 +22,6 @@ export function AddToISOString(
 	const updatedTime = new Date(dateTime.getTime() + (toAdd * 3_600_000));
 	return updatedTime.toISOString();
 }
-
 
 // Sends the task back to OmniTask
 export async function SendTaskBack(scheduledTask: FormattedTask, env: Env): Promise<void> {
@@ -123,7 +103,7 @@ export function OrganiseSlots(busySlots: BusySlots): Array<TimeSlotMs> {
 }
 
 export function FindTimeSlot(
-	startTime: string, endTime: string, duration: number, busySlots: BusySlots, env: Env
+	startTime: string, endTime: string, duration: number, busySlots: BusySlots
 ): TimeSlot | null {
 
 	console.log("[Scheduler Queue] Finding a slot...")
@@ -222,18 +202,40 @@ export async function ScheduleTask(task: RawTask, env: Env) {
 	const maxTime = AddToISOString(task.dueDate, task.dueTime, -minTimeBeforeDeadline); 		// Before Deadline
 
 	const busySlots = await GetBusySlots(minTime, maxTime, userId, env);
-	const timeSlot = FindTimeSlot(minTime, maxTime, task.durationHours, busySlots, env);
 
-	if (!timeSlot) return; // Todo: Handle no slot being found
+	if (!task.isRecurring) {
+		const timeSlot = FindTimeSlot(minTime, maxTime, task.durationHours, busySlots);
 
-	const scheduledTask: FormattedTask = {
-		summary: task.name,
-		startISO: timeSlot?.timeStartISO ? timeSlot.timeStartISO : "",
-		endISO: timeSlot?.timeEndISO ? timeSlot.timeEndISO : "",
-		timeZone: timeZone,
-		userId: task.userId,
-		taskId: task.taskId,
-	};
+		if (!timeSlot) return; // Todo: Handle no slot being found
 
-	await SendTaskBack(scheduledTask, env);
+		const scheduledTask: FormattedTask = {
+			summary: task.name,
+			startISO: timeSlot?.timeStartISO ? timeSlot.timeStartISO : "",
+			endISO: timeSlot?.timeEndISO ? timeSlot.timeEndISO : "",
+			timeZone: timeZone,
+			userId: task.userId,
+			taskId: task.taskId,
+		};
+
+		await SendTaskBack(scheduledTask, env);
+	} else {
+		const recurringTimeSlots =
+			FindRecurringTimeSlot(minTime, maxTime, task.durationHours, task.frequency, busySlots);
+
+		if (!recurringTimeSlots) return;
+
+		for (const slot of recurringTimeSlots) {
+			const scheduledTask: FormattedTask = {
+				summary: task.name,
+				startISO: slot?.timeStartISO ? slot.timeStartISO : "",
+				endISO: slot?.timeEndISO ? slot.timeEndISO : "",
+				timeZone: timeZone,
+				userId: task.userId,
+				taskId: task.taskId,
+			};
+
+			await SendTaskBack(scheduledTask, env);
+		}
+	}
+
 }

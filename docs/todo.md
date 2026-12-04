@@ -4,7 +4,8 @@
     - Need to add the Google Event ID to the DB ✅ **Added**
   - Complete should update the google calendar ✅ **Added**
 - Add the scheduler
-  - Make the scheduler schedule tasks
+  - Make the scheduler schedule tasks ✅ **Added**
+    - Make it work for recurring tasks
   - Make the scheduler tell the front end when its done ✅ **Added *(Techically)***
   - Update the database with successfulness of the scheduling ✅ **Added**
     - Successful works but unsuccessful doesn't
@@ -20,6 +21,7 @@
 - More complex scheduling
   - Split task time across days if theres not enough time for it
   - Take priority into account
+  - Allow it to reshuffle if there isn't a slot
 - Add a seperate google calendar for OmniTask
 - Rewrite API to make more sense
   - Currently both worker-to-worker endpoints and regular endpoints are in the same API.
