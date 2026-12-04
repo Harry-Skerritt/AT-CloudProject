@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { CreateSupabaseServerClient } from "../../../lib/supabase.ts";
 import { env } from "cloudflare:workers";
-import type {RawTask} from "../../../shared/types.ts";
+import type {RawTask} from "../../../../shared/types.ts";
 
 export const POST: APIRoute = async ({ request, cookies }) => {
     try {

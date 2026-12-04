@@ -20,4 +20,5 @@ export interface CalendarEventItem {
     isAllDay: boolean;
     htmlLink?: string;
     createdByApp: boolean;
+    completed: boolean;
 }

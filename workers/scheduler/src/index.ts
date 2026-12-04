@@ -1,4 +1,4 @@
-import {FormattedTask, RawTask} from "../../../src/shared/types";
+import {FormattedTask, RawTask} from "../../../shared/types";
 
 export interface Env {
 	TASK_QUEUE: Queue<any>;

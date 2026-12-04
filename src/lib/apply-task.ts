@@ -1,5 +1,5 @@
 import type {CreateSupabaseServerClient} from "./supabase.ts";
-import type {FormattedTask, GoogleCalendarResponse} from "../shared/types.ts";
+import type {FormattedTask, GoogleCalendarResponse} from "../../shared/types.ts";
 import {AddToGoogleCalendar} from "./google-add-event.ts";
 import type {AstroCookies} from "astro";
 

@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import type { GoogleCalendarEventRaw, CalendarEventItem } from "../../../lib/google-types.ts";
+import type { GoogleCalendarEventRaw, CalendarEventItem } from "../../../../shared/google-types.ts";
 import { CreateSupabaseServerClient } from "../../../lib/supabase";
 import { getValidGoogleAccessToken } from "../../../lib/google-tokens.ts";
 
@@ -61,6 +61,7 @@ export const GET: APIRoute = async ({ request, cookies, url }) => {
     const events: CalendarEventItem[] = items.map((ev, index) => {
         const isAllDay = Boolean(ev.start?.date && !ev.start?.dateTime);
         const createdByApp = ev.extendedProperties?.private?.createdByApp === "true";
+        const completed = ev.extendedProperties?.private?.completed === "true";
         return {
             id: ev.id ?? `event-${index}`,
             summary: ev.summary || "(No title)",
@@ -68,7 +69,8 @@ export const GET: APIRoute = async ({ request, cookies, url }) => {
             endIso: ev.end?.dateTime ?? ev.end?.date ?? "",
             isAllDay,
             htmlLink: ev.htmlLink,
-            createdByApp
+            createdByApp,
+            completed
         };
     });
 

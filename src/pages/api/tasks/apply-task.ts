@@ -1,6 +1,5 @@
 import type { APIRoute } from "astro";
-import { CreateSupabaseServerClient } from "../../../lib/supabase.ts";
-import type {FormattedTask, RawTask} from "../../../shared/types.ts";
+import type {FormattedTask} from "../../../../shared/types.ts";
 import {ApplyScheduledTask} from "../../../lib/apply-task.ts";
 import {createClient} from "@supabase/supabase-js";
 
