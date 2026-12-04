@@ -2,7 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import ConnectCalendar from "../../components/ConnectCalendar.astro";
 import CalendarWidget from "../../components/CalendarWidget.astro";
-import { googleConnectedCookie } from "../../config/siteSettings";
+import { googleConnectedCookie } from "../../../shared/siteSettings";
 
 const googleCookie = Astro.cookies.get(googleConnectedCookie);
 const isGoogleConnected = !!googleCookie;

@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import {googleOAuthStateCookie, googleRedirectUri} from "../../../config/siteSettings.ts";
+import {googleOAuthStateCookie, googleRedirectUri} from "../../../../shared/siteSettings.ts";
 import { saveGoogleTokens, type GoogleTokens } from "../../../lib/google-tokens.ts";
 import { CreateSupabaseServerClient } from "../../../lib/supabase.ts";
 

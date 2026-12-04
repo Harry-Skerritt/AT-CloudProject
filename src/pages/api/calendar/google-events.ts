@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import type { GoogleCalendarEventRaw, CalendarEventItem } from "../../../../shared/google-types.ts";
+import type { GoogleCalendarEventRaw, CalendarEventItem } from "../../../../shared/types.ts";
 import { CreateSupabaseServerClient } from "../../../lib/supabase";
 import { getValidGoogleAccessToken } from "../../../lib/google-tokens.ts";
 

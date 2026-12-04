@@ -3,7 +3,7 @@ import type {FormattedTask} from "../../../../shared/types.ts";
 import {ApplyScheduledTask} from "../../../lib/apply-task.ts";
 import {createClient} from "@supabase/supabase-js";
 
-export const POST: APIRoute = async ({ request, cookies, url }) => {
+export const POST: APIRoute = async ({ request }) => {
     try {
         const body = (await request.json()) as Partial<FormattedTask>;
 

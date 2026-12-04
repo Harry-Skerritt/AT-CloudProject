@@ -7,6 +7,7 @@
   - Make the scheduler schedule tasks
   - Make the scheduler tell the front end when its done
   - Update the database with successfulness of the scheduling ✅ **Added**
+    - Successful works but unsuccessful doesn't
   - Update the database with the Google Event ID ✅ **Added**
 - Mobile Styling
 - 'google-connected' cookie functionality
