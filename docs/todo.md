@@ -3,7 +3,8 @@
   - Delete should also delete from the google calendar ✅ **Added**
     - Need to add the Google Event ID to the DB ✅ **Added**
   - Complete should update the google calendar ✅ **Added**
-- Add the scheduler 
+- Add the scheduler
+  - Make the scheduler schedule tasks
   - Make the scheduler tell the front end when its done
   - Update the database with successfulness of the scheduling ✅ **Added**
   - Update the database with the Google Event ID ✅ **Added**

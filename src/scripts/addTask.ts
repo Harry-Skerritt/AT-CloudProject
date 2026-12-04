@@ -86,8 +86,7 @@ addButton?.addEventListener('click', async (e) => {
             throw new Error(result.error || 'Failed to add task');
         }
 
-        //alert("Task added!"); // Todo: replace this with something nicer
-        alert(`Success! Worker received task: "${result.workerResult?.receivedTask}"`);
+        alert(`Task: '${taskName.value}' added!`);
         window.location.href = "/dashboard";
     } catch (error: any) {
         console.error("Error submitting task: ", error);

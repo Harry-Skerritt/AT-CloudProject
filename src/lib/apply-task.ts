@@ -9,7 +9,7 @@ export async function ApplyScheduledTask(
     supabase: ServerSupabaseClient,
     task: FormattedTask,
     cookies: AstroCookies | null
-) {
+): Promise<boolean> {
     if (!task.userId || !task.taskId) {
         throw new Error("Missing UserID or TaskID");
     }
@@ -39,4 +39,6 @@ export async function ApplyScheduledTask(
     if (updateError) {
         throw new Error(updateError.message);
     }
+
+    return success;
 }

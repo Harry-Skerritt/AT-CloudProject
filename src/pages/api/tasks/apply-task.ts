@@ -27,7 +27,7 @@ export const POST: APIRoute = async ({ request, cookies, url }) => {
         const supabase = createClient(supabaseUrl, supabaseSecret);
 
         const task: FormattedTask = body as FormattedTask;
-        await ApplyScheduledTask(supabase, task, null);
+        const scheduled_successfully = await ApplyScheduledTask(supabase, task, null);
 
         return new Response(JSON.stringify({ success: true }), {
             status: 200,

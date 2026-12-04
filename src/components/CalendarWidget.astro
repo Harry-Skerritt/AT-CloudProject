@@ -126,7 +126,7 @@ const { locale = "en-GB", apiEndpoint = "/api/calendar/google-events" } = Astro.
                     ...ev,
                     start: new Date(ev.start),
                     end: new Date(ev.end || ev.start),
-                    color: ev.createdByApp ? "#E6FF2B" : "#4285F4",
+                    color: ev.completed ? "#E1E1E1" : ev.createdByApp ? "#E6FF2B" : "#4285F4",
                 }));
             } catch {
                 if (statusEl) statusEl.textContent = "Network error loading calendar events.";
