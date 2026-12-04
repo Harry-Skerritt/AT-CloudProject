@@ -68,6 +68,11 @@ export interface TimeSlot {
     timeEndISO: string;
 }
 
+export interface TimeSlotMs {
+    startMs: number;
+    endMs: number;
+}
+
 // Reutnred by FreeBusy
 export interface BusySlots {
     slots: TimeSlot[];

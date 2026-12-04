@@ -5,17 +5,21 @@
   - Complete should update the google calendar ✅ **Added**
 - Add the scheduler
   - Make the scheduler schedule tasks
-  - Make the scheduler tell the front end when its done
+  - Make the scheduler tell the front end when its done ✅ **Added *(Techically)***
   - Update the database with successfulness of the scheduling ✅ **Added**
     - Successful works but unsuccessful doesn't
   - Update the database with the Google Event ID ✅ **Added**
 - Mobile Styling
+- Add View In Calendar Button ✅ **Added**
+  - Make it highlight the current task in the OmniTask Calendar
 - 'google-connected' cookie functionality
   - Make signout remove the cookie 
   - Make it be added on login, if google connection was successful
 
 # Potential Future Features
 - More complex scheduling
+  - Split task time across days if theres not enough time for it
+  - Take priority into account
 - Add a seperate google calendar for OmniTask
 - Rewrite API to make more sense
   - Currently both worker-to-worker endpoints and regular endpoints are in the same API.

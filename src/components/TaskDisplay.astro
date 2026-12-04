@@ -11,6 +11,7 @@ interface Props {
     completed?: boolean;
     overdue?: boolean;
     taskID?: string;
+    scheduled?: boolean;
 }
 
 const {
@@ -21,6 +22,7 @@ const {
     completed = false,
     overdue = false,
     taskID = "Unknown",
+    scheduled = false,
 } = Astro.props;
 
 const formattedTime = dueTime.slice(0, 5);
@@ -70,10 +72,17 @@ const priorityString = priority == 1 ? "Low" : priority == 2 ? "Medium" : "High"
                 </div>
         }
 
+        { !scheduled &&
+                <a href="/" class="schedule-unsuccessful" title="See More">
+                    <Icon name="priority-1" class="priority-icon"/>
+                    <span> Failed to Schedule </span>
+                </a>
+        }
 
-        <button type="button" class="action-btn view-btn" title=`View '${name}' in calendar` aria-label="View Task In Calendar" disabled> <!-- disabled={completed} -->
+
+        <a href=`/calendar?id=${taskID}` type="button" class="action-btn view-btn" title=`View '${name}' in calendar` aria-label="View Task In Calendar" disabled> <!-- disabled={completed} -->
             <Icon name="calendar" class="btn-icon"/>
-        </button>
+        </a>
 
         <button type="button" class="action-btn delete-btn" title=`Delete '${name}'` aria-label="Delete Task"> <!-- disabled={completed} -->
             <Icon name="bin" class="btn-icon"/>
@@ -288,6 +297,31 @@ const priorityString = priority == 1 ? "Low" : priority == 2 ? "Medium" : "High"
         border: 1px solid var(--overdue-border);
         font-size: 1.2rem;
         margin: 0;
+    }
+
+    .schedule-unsuccessful {
+        border: 2px solid var(--failed-schedule);
+        border-radius: 0.4rem;
+        padding: 0.2rem 1rem 0.2rem 0.1rem;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        color: var(--failed-schedule);
+        transition: 120ms transform ease-in-out;
+        cursor: pointer;
+        text-decoration: none;
+
+        &:hover {
+            transform: scale(1.05);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        &:active {
+            transform: scale(1.0);
+        }
     }
 </style>
 

@@ -41,6 +41,7 @@ const { overdueTasks, upcomingTasks, otherOpenTasks, completedTasks } = partitio
                                     completed={Boolean(task.is_completed)}
                                     overdue={true}
                                     taskID={task.id}
+                                    scheduled={Boolean(task.successfully_scheduled)}
                             />
                     ))
                 ) : (
@@ -59,6 +60,7 @@ const { overdueTasks, upcomingTasks, otherOpenTasks, completedTasks } = partitio
                                     completed={Boolean(task.is_completed)}
                                     overdue={false}
                                     taskID={task.id}
+                                    scheduled={Boolean(task.successfully_scheduled)}
                             />
                     ))
                 ) : (
@@ -77,6 +79,7 @@ const { overdueTasks, upcomingTasks, otherOpenTasks, completedTasks } = partitio
                                     completed={Boolean(task.is_completed)}
                                     overdue={false}
                                     taskID={task.id}
+                                    scheduled={Boolean(task.successfully_scheduled)}
                             />
                     ))
                 ) : (
@@ -95,6 +98,7 @@ const { overdueTasks, upcomingTasks, otherOpenTasks, completedTasks } = partitio
                                     completed={Boolean(task.is_completed)}
                                     overdue={false}
                                     taskID={task.id}
+                                    scheduled={Boolean(task.successfully_scheduled)}
                             />
                     ))
                 ) : (

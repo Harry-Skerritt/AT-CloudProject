@@ -11,3 +11,4 @@ export const workdayStartTime = "09:00";      // The time the workday starts
 export const workdayEndTime = "17:00";        // The time the workday ends
 export const minTimeBeforeDeadline = 24;      // The minimum amount of hours to look before a deadline
 export const absMinTimeBeforeDeadline = 6;    // The ABSOLUTE minimum hours to look before a deadline if the calendar is packed
+export const nowOffset = 1;                   // Earliest time after creating a task that it can be scheduled
