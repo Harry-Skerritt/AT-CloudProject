@@ -7,6 +7,7 @@ export interface TaskRow {
     due_time?: string;
     priority?: number;
     is_completed?: boolean | null;
+    successfully_scheduled?: boolean | null;
 }
 
 export interface TaskBuckets {
