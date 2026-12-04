@@ -1,6 +1,7 @@
 import {FormattedTask, RawTask, FreeBusyParams, BusySlots, TimeSlot, TimeSlotMs} from "../../../shared/types";
 import { Env } from "./index";
 import {
+	ignoreWeekends,
 	minTimeBeforeDeadline,
 	nowOffset,
 	timeZone, workdayEndTimeH, workdayEndTimeM,
@@ -162,33 +163,37 @@ export function FindTimeSlot(
 
 		if (dayStart >= searchEndMs) break; // Passed end of window
 
+		// Skip weekends
+		const isWeekend = ignoreWeekends && (day.getDay() === 6 || day.getDay() === 0);
 
-		let current = Math.max(cursor, dayStart);
-		const windowEnd = Math.min(dayEnd, searchEndMs);
+		if (!isWeekend) {
+			let current = Math.max(cursor, dayStart);
+			const windowEnd = Math.min(dayEnd, searchEndMs);
 
-		if (current < windowEnd) {
-			// Find a gap in the busy slots
-			for (const slot of mergedSlots) {
-				if (slot.endMs < current) continue;
-				if (slot.startMs >= windowEnd) break;
+			if (current < windowEnd) {
+				// Find a gap in the busy slots
+				for (const slot of mergedSlots) {
+					if (slot.endMs < current) continue;
+					if (slot.startMs >= windowEnd) break;
 
-				if (slot.startMs > current && slot.startMs - current >= durationMs) {
+					if (slot.startMs > current && slot.startMs - current >= durationMs) {
+						return {
+							timeStartISO: new Date(current).toISOString(),
+							timeEndISO: new Date(current + durationMs).toISOString()
+						};
+					}
+
+					current = Math.max(current, slot.endMs);
+					if (current >= windowEnd) break;
+				}
+
+				// Check after busy windows
+				if (current < windowEnd && windowEnd - current >= durationMs) {
 					return {
 						timeStartISO: new Date(current).toISOString(),
 						timeEndISO: new Date(current + durationMs).toISOString()
 					};
 				}
-
-				current = Math.max(current, slot.endMs);
-				if (current >= windowEnd) break;
-			}
-
-			// Check after busy windows
-			if (current < windowEnd && windowEnd - current >= durationMs) {
-				return {
-					timeStartISO: new Date(current).toISOString(),
-					timeEndISO: new Date(current + durationMs).toISOString()
-				};
 			}
 		}
 
