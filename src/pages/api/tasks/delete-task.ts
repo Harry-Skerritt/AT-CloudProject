@@ -2,6 +2,32 @@ import type { APIRoute } from "astro";
 import { CreateSupabaseServerClient } from "../../../lib/supabase.ts";
 import {DeleteFromGoogleCalendar} from "../../../lib/google-delete-event.ts";
 
+function NormaliseEventIds(rawCalIds: unknown): string[] {
+    if (Array.isArray(rawCalIds)) {
+        return rawCalIds.filter(
+            (id): id is string => typeof id === "string" && id.trim() !== ""
+        );
+    }
+
+    if (typeof rawCalIds === "string" && rawCalIds.trim() !== "") {
+        try {
+            const parsed: unknown = JSON.parse(rawCalIds);
+            if (Array.isArray(parsed)) {
+                return parsed.filter(
+                    (id): id is string => typeof id === "string" && id.trim() !== ""
+                );
+            }
+            return typeof parsed === "string" && parsed.trim() !== ""
+                ? [parsed]
+                : [rawCalIds];
+        } catch {
+            return [rawCalIds];
+        }
+    }
+
+    return [];
+}
+
 export const DELETE: APIRoute = async ({ request, cookies, url }) => {
     try {
         // Check user is logged in
@@ -36,15 +62,15 @@ export const DELETE: APIRoute = async ({ request, cookies, url }) => {
         }
 
         // Delete from google calendar
-        if (event?.google_cal_id)
-        {
+        const calIds = NormaliseEventIds(event?.google_cal_id);
+
+        for (const calId of calIds) {
             try {
-                await DeleteFromGoogleCalendar(supabase, event.google_cal_id, user.id, cookies);
+                await DeleteFromGoogleCalendar(supabase, calId, user.id, cookies);
             } catch (error: any) {
                 throw new Error("Failed to delete task from Google");
             }
         }
-
 
         // Delete from db
         const { error: deleteError } = await supabase

@@ -2,7 +2,7 @@
 - Link all endpoints to Google Calendar
   - Delete should also delete from the google calendar ✅ **Added**
     - Need to add the Google Event ID to the DB ✅ **Added**
-    - Delete needs to account for recurring tasks
+    - Delete needs to account for recurring tasks ✅ **Added**
   - Complete should update the google calendar ✅ **Added**
 - Add the scheduler
   - Make the scheduler schedule tasks ✅ **Added**
