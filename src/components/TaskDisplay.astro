@@ -91,7 +91,7 @@ const priorityString = priority == 1 ? "Low" : priority == 2 ? "Medium" : "High"
 </div>
 
 
-<style>
+<style lang="scss">
     .task-background {
         background-color: var(--background-colour);
         min-height: 3rem;
@@ -322,6 +322,58 @@ const priorityString = priority == 1 ? "Low" : priority == 2 ? "Medium" : "High"
         &:active {
             transform: scale(1.0);
         }
+    }
+
+    @media(#{$mobile}) {
+      .name {
+        font-size: 1rem;
+        text-overflow: ellipsis;
+      }
+
+      .metadata {
+        font-size: 0.6rem;
+      }
+
+      input[type=checkbox] {
+        width: 1.75rem;
+        height: 1.75rem;
+      }
+
+      .completed-checkbox {
+        width: 4rem;
+      }
+
+      .subtext {
+        font-size: 0.7rem;
+      }
+
+      .action-btn {
+        width: 2.5rem;
+        height: 2.5rem;
+      }
+
+      .priority-icon {
+        width: 2rem;
+        height: 2rem;
+      }
+
+      .schedule-unsuccessful {
+        width: 2rem;
+        padding: 0;
+        span {
+          font-size: 0;
+        }
+      }
+
+      .overdue-tag {
+        position: absolute;
+        left: 56%;
+        width: 2rem;
+        height: 1.4rem;
+        span {
+          font-size: 0.8rem;
+        }
+      }
     }
 </style>
 

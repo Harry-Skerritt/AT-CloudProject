@@ -11,14 +11,16 @@
   - Update the database with successfulness of the scheduling ✅ **Added**
     - Successful works but unsuccessful doesn't
   - Update the database with the Google Event ID ✅ **Added**
-- Fix Styling
-  - Mobile Styling
-  - Small Desktop Styling
+- Fix Styling ✅ **Added**
+  - Mobile Styling ✅ **Added**
+  - Small Desktop Styling ✅ **Added**
 - Add View In Calendar Button ✅ **Added**
   - Make it highlight the current task in the OmniTask Calendar
-- 'google-connected' cookie functionality
-  - Make signout remove the cookie 
-  - Make it be added on login, if google connection was successful
+- 'google-connected' cookie functionality ✅ **Added**
+  - Make signout remove the cookie ✅ **Added**
+  - Make it be added on login, if google connection was successful ✅ **Added**
+- Check deployment on Cloudflare Works
+  - Add some test users for marking
 
 # Potential Future Features
 - More complex scheduling

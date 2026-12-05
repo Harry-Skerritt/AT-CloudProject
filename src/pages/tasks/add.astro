@@ -66,7 +66,8 @@ import InputField from "../../components/InputField.astro";
 
 <style lang="scss">
     .modal-wrapper {
-      width: 35%;
+      width: 45%;
+      max-width: 800px;
       height: fit-content;
       background: var(--background-colour);
       border: 1px solid var(--input-background-color);
@@ -201,6 +202,21 @@ import InputField from "../../components/InputField.astro";
 
     .subtext {
       margin: 0;
+    }
+
+    @media(#{$mobile}) {
+      .modal-wrapper {
+        width: 95%;
+      }
+
+      .form-date-input {
+        height: 2rem;
+        color: white;
+      }
+
+      label {
+        font-size: 1rem;
+      }
     }
 </style>
 
