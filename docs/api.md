@@ -129,6 +129,27 @@
 
 ---
 
+<details>
+ <summary><code>GET</code> <code><b>/calendar/google-free-busy</b></code> <code>(Get Busy Blocks from Google Calendar)</code></summary>
+
+##### Parameters
+> | name   | type     | data type      | description                        |
+> |--------|----------|----------------|------------------------------------|
+> | params | required | FreeBusyParams | Wrapper of data expected by google |
+
+##### Responses
+
+> | http code | content-type       | response                                    |
+> |-----------|--------------------|---------------------------------------------|
+> | `400`     | `application/json` | Missing Body                                |
+> | `500`     | `application/json` | Missing SUPABASE_URL or SUPABASE_SECRET_KEY |
+> | `500`     | `application/json` | Failed to get busy slots                    |
+> | `200`     | `application/json` | List of Busy Slots                          |
+
+</details>
+
+---
+
 ## Tasks
 
 <details>
@@ -211,6 +232,27 @@
 > | name          | type       | data type     | description                                 |
 > |---------------|------------|---------------|---------------------------------------------|
 > | body          | required   | FormattedTask | The formatted task recieved from the worker |
+
+##### Responses
+
+> | http code | content-type       | response                                    |
+> |-----------|--------------------|---------------------------------------------|
+> | `400`     | `application/json` | Missing required scheduled task fields      |
+> | `500`     | `application/json` | Missing SUPABASE_URL or SUPABASE_SECRET_KEY |
+> | `500`     | `application/json` | Failed to schedule task                     |
+> | `200`     | `application/json` | `success: true`                             |
+
+</details>
+
+---
+
+<details>
+ <summary><code>POST</code> <code><b>/tasks/apply-recurring-tasks</b></code> <code>(Adds a scheduled tasks to google calendar + update supabase)</code></summary>
+
+##### Parameters
+> | name          | type       | data type       | description                                  |
+> |---------------|------------|-----------------|----------------------------------------------|
+> | body          | required   | FormattedTask[] | The formatted tasks recieved from the worker |
 
 ##### Responses
 

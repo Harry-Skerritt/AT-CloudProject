@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import * as crypto from 'crypto';
-import {googleOAuthStateCookie, googleRedirectUri} from "../../../config/siteSettings.ts";
+import {googleOAuthStateCookie, googleRedirectUri} from "../../../../shared/siteSettings.ts";
 
 // API Route to generate authorisation URL
 export const GET: APIRoute = async ({ redirect, cookies }) => {

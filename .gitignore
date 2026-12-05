@@ -224,3 +224,4 @@ fabric.properties
 
 .wrangler
 .vscode
+/docs/test-user-details.md

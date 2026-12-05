@@ -19,8 +19,8 @@
 - 'google-connected' cookie functionality ✅ **Added**
   - Make signout remove the cookie ✅ **Added**
   - Make it be added on login, if google connection was successful ✅ **Added**
-- Check deployment on Cloudflare Works
-  - Add some test users for marking
+- Check deployment on Cloudflare Works ✅ **Added**
+  - Add some test users for marking ✅ **Added**
 
 # Potential Future Features
 - More complex scheduling
