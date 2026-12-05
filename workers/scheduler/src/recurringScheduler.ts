@@ -1,29 +1,79 @@
 import {BusySlots, TimeSlot} from "../../../shared/types";
+import {FindTimeSlot} from "./scheduler";
 
 // Recurring
 export function FindDailyRecurring(
 	startTime: string, endTime: string, duration: number, amt: number, busySlots: BusySlots
 ) : TimeSlot[] | null {
+	// Check full bounds
+	const searchStartMs = new Date(startTime).getTime();
+	const searchEndMs = new Date(endTime).getTime();
+	if (Number.isNaN(searchStartMs) || Number.isNaN(searchEndMs) || duration <= 0 || amt < 0) {
+		return null;
+	}
 
+	// Build a working list of busy slots
+	const workingBusy: BusySlots = {
+		...busySlots,
+		slots: [...busySlots.slots]
+	}
+	const slots: TimeSlot[] = [];
+	const startDate = new Date(searchStartMs);
+
+	for (let i = 0; i <= amt; i++) {
+		// Get the current day bounds
+		const targetDay = new Date(
+			startDate.getFullYear(),
+			startDate.getMonth(),
+			startDate.getDate() + i
+		);
+
+		const dayStartMs = Math.max(
+			new Date(targetDay.getFullYear(), targetDay.getMonth(), targetDay.getDate(), 0, 0, 0, 0).getTime(),
+			searchStartMs
+		);
+		const dayEndMs = Math.min(
+			new Date(targetDay.getFullYear(), targetDay.getMonth(), targetDay.getDate(), 23, 59, 59, 999).getTime(),
+			searchEndMs
+		);
+
+		if (dayEndMs <= dayStartMs) continue;
+
+		// Find a slot in that day
+		const slot = FindTimeSlot(
+			new Date(dayStartMs).toISOString(),
+			new Date(dayEndMs).toISOString(),
+			duration,
+			workingBusy
+		);
+
+		// Add it to the lists
+		if (slot) {
+			slots.push(slot);
+			workingBusy.slots.push(slot as BusySlots["slots"][number]);
+		}
+	}
+
+	return slots.length > 0 ? slots : null;
 }
 
 export function FindWeeklyRecurring(
 	startTime: string, endTime: string, duration: number, amt: number, busySlots: BusySlots
 ) : TimeSlot[] | null {
-
+	return null;
 }
 
 
 export function FindFortnightlyRecurring(
 	startTime: string, endTime: string, duration: number, amt: number, busySlots: BusySlots
 ) : TimeSlot[] | null {
-
+	return null;
 }
 
 export function FindMonthlyRecurring(
 	startTime: string, endTime: string, duration: number, amt: number, busySlots: BusySlots
 ) : TimeSlot[] | null {
-
+	return null;
 }
 
 export function FindRecurringTimeSlot(
