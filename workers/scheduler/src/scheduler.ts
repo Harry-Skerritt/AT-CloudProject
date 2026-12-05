@@ -43,6 +43,24 @@ export async function SendTaskBack(scheduledTask: FormattedTask, env: Env): Prom
 	}
 }
 
+export async function SendRecurringTasksBack(scheduledTasks: FormattedTask[], env: Env): Promise<void> {
+	console.log(`[Scheduler Queue] Sending tasks back: "${scheduledTasks[0].summary}"...`);
+
+	const res = await env.FRONT_END_WORKER.fetch(
+		"https://omni-task/api/tasks/apply-recurring-tasks",
+		{
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify(scheduledTasks),
+		}
+	);
+
+	if (!res.ok) {
+		const errorText = await res.text();
+		throw new Error(`API Failed: ${errorText}`);
+	}
+}
+
 // Gets a list of busy slots from the users calendar
 export async function GetBusySlots(minTime: string, maxTime: string, userId: string, env: Env) : Promise<BusySlots> {
 	const freeBusyParams: FreeBusyParams = {
@@ -224,6 +242,7 @@ export async function ScheduleTask(task: RawTask, env: Env) {
 
 		if (!recurringTimeSlots) return;
 
+		let recurringFormatted: FormattedTask[] = [];
 		for (const slot of recurringTimeSlots) {
 			const scheduledTask: FormattedTask = {
 				summary: task.name,
@@ -234,8 +253,10 @@ export async function ScheduleTask(task: RawTask, env: Env) {
 				taskId: task.taskId,
 			};
 
-			await SendTaskBack(scheduledTask, env);
+			recurringFormatted.push(scheduledTask);
 		}
+
+		await SendRecurringTasksBack(recurringFormatted, env);
 	}
 
 }
