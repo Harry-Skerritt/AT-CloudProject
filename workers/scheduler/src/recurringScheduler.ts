@@ -60,20 +60,116 @@ export function FindDailyRecurring(
 export function FindWeeklyRecurring(
 	startTime: string, endTime: string, duration: number, amt: number, busySlots: BusySlots
 ) : TimeSlot[] | null {
-	return null;
+	// Check full bounds
+	const searchStartMs = new Date(startTime).getTime();
+	const searchEndMs = new Date(endTime).getTime();
+	if (Number.isNaN(searchStartMs) || Number.isNaN(searchEndMs) || duration <= 0 || amt < 0) {
+		return null;
+	}
+
+	// Build a working list of busy slots
+	const workingBusy: BusySlots = {
+		...busySlots,
+		slots: [...busySlots.slots]
+	}
+	const slots: TimeSlot[] = [];
+	const startDate = new Date(searchStartMs);
+
+	for (let i = 0; i <= amt; i++) {
+		// Get the current week bounds
+		const windowStart = new Date(
+			startDate.getFullYear(),
+			startDate.getMonth(),
+			startDate.getDate() + i * 7,
+			0, 0, 0, 0
+		);
+
+		const windowEnd = new Date(
+			startDate.getFullYear(),
+			startDate.getMonth(),
+			startDate.getDate() + (i + 1) * 7,
+			0, 0, 0, 0
+		);
+
+		const windowStartMs = Math.max(windowStart.getTime(), searchStartMs);
+		const windowEndMs = Math.min(windowEnd.getTime(), searchEndMs);
+
+		if (windowEndMs <= windowStartMs) continue;
+
+		// Find a slot in that day
+		const slot = FindTimeSlot(
+			new Date(windowStartMs).toISOString(),
+			new Date(windowEndMs).toISOString(),
+			duration,
+			workingBusy
+		);
+
+		// Add it to the lists
+		if (slot) {
+			slots.push(slot);
+			workingBusy.slots.push(slot as BusySlots["slots"][number]);
+		}
+	}
+
+	return slots.length > 0 ? slots : null;
 }
 
 
 export function FindFortnightlyRecurring(
 	startTime: string, endTime: string, duration: number, amt: number, busySlots: BusySlots
 ) : TimeSlot[] | null {
-	return null;
-}
+	// Check full bounds
+	const searchStartMs = new Date(startTime).getTime();
+	const searchEndMs = new Date(endTime).getTime();
+	if (Number.isNaN(searchStartMs) || Number.isNaN(searchEndMs) || duration <= 0 || amt < 0) {
+		return null;
+	}
 
-export function FindMonthlyRecurring(
-	startTime: string, endTime: string, duration: number, amt: number, busySlots: BusySlots
-) : TimeSlot[] | null {
-	return null;
+	// Build a working list of busy slots
+	const workingBusy: BusySlots = {
+		...busySlots,
+		slots: [...busySlots.slots]
+	}
+	const slots: TimeSlot[] = [];
+	const startDate = new Date(searchStartMs);
+
+	for (let i = 0; i <= amt; i++) {
+		// Get the current two-week bounds
+		const windowStart = new Date(
+			startDate.getFullYear(),
+			startDate.getMonth(),
+			startDate.getDate() + i * 14,
+			0, 0, 0, 0
+		);
+
+		const windowEnd = new Date(
+			startDate.getFullYear(),
+			startDate.getMonth(),
+			startDate.getDate() + (i + 1) * 14,
+			0, 0, 0, 0
+		);
+
+		const windowStartMs = Math.max(windowStart.getTime(), searchStartMs);
+		const windowEndMs = Math.min(windowEnd.getTime(), searchEndMs);
+
+		if (windowEndMs <= windowStartMs) continue;
+
+		// Find a slot in that day
+		const slot = FindTimeSlot(
+			new Date(windowStartMs).toISOString(),
+			new Date(windowEndMs).toISOString(),
+			duration,
+			workingBusy
+		);
+
+		// Add it to the lists
+		if (slot) {
+			slots.push(slot);
+			workingBusy.slots.push(slot as BusySlots["slots"][number]);
+		}
+	}
+
+	return slots.length > 0 ? slots : null;
 }
 
 export function FindRecurringTimeSlot(
@@ -91,14 +187,7 @@ export function FindRecurringTimeSlot(
 	const weekCount = Math.trunc(dayCount / 7);
 	const twoWeekCount = Math.trunc(dayCount / 14);
 
-	let monthCount = (endDate.getFullYear() - startDate.getFullYear()) * 12 + (endDate.getMonth() - startDate.getMonth());
-	if (monthCount > 0 && endDate.getDate() < startDate.getDate()) {
-		monthCount -= 1;
-	} else if (monthCount < 0 && endDate.getDate() > startDate.getDate()) {
-		monthCount += 1;
-	}
-
-	// 0 = Daily | 1 = Weekly | 2 = Fortnightly | 3 = Monthly
+	// 0 = Daily | 1 = Weekly | 2 = Fortnightly
 	switch (recurringFrequency) {
 		case 0:
 			return FindDailyRecurring(startTime, endTime, duration, dayCount, busySlots);
@@ -106,8 +195,6 @@ export function FindRecurringTimeSlot(
 			return FindWeeklyRecurring(startTime, endTime, duration, weekCount, busySlots);
 		case 2:
 			return FindFortnightlyRecurring(startTime, endTime, duration, twoWeekCount, busySlots);
-		case 3:
-			return FindMonthlyRecurring(startTime, endTime, duration, monthCount, busySlots);
 		default: return null;
 	}
 }
