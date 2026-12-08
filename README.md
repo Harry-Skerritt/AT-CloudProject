@@ -18,7 +18,7 @@ Being a PWA the project can be 'installed' as an 'app' on mobile devices, throug
 
 ### Accessing The Project
 
-The project can be accessed [here](https://omnitask.harryskerritt.co.uk) *(This is **not** the most up-to-date version)*
+The project can be accessed [here](https://omnitask.dev) *(This is up to date with the branch 'mini-prototype-demo')*
 
 ### Docs
 
