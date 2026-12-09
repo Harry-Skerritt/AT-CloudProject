@@ -23,6 +23,7 @@
   - Add some test users for marking ✅ **Added**
 
 # Potential Future Features
+- Add CookieConsent
 - More complex scheduling
   - Split task time across days if theres not enough time for it
   - Take priority into account
